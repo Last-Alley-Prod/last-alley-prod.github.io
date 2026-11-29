@@ -470,6 +470,12 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
   }
   var io = new IntersectionObserver(pick, { rootMargin: "0px 0px -70% 0px" });
   secs.forEach(function (s) { io.observe(s); });
+  var queued = false;
+  window.addEventListener("scroll", function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; pick(); });
+  }, { passive: true });
   pick();
 })();
 </script>
