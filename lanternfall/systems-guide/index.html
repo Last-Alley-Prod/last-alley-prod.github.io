@@ -457,16 +457,20 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
   links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
   if (!("IntersectionObserver" in window)) return;
   var current = null;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        if (current) current.classList.remove("on");
-        current = byId[en.target.id];
-        if (current) current.classList.add("on");
-      }
-    });
-  }, { rootMargin: "0px 0px -70% 0px" });
-  document.querySelectorAll(".g-sec").forEach(function (s) { io.observe(s); });
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".g-sec"));
+  // On any change, mark the last section whose top is in the upper 30% of the view (or above it).
+  function pick() {
+    var line = window.innerHeight * 0.3, best = null;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= line) best = secs[i]; else break; }
+    var a = best ? byId[best.id] : null;
+    if (a === current) return;
+    if (current) current.classList.remove("on");
+    current = a;
+    if (current) current.classList.add("on");
+  }
+  var io = new IntersectionObserver(pick, { rootMargin: "0px 0px -70% 0px" });
+  secs.forEach(function (s) { io.observe(s); });
+  pick();
 })();
 </script>
 </body>
