@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How to install and play the Lanternfall playtest build on Windows, and what is in it.">
+<title>Lanternfall Playtest Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: night-sea scroll story. Full-bleed hero, then alternating image/text feature bands, a controls sheet and a feedback card. Single dark look by design (the game is set at night). */
+:root {
+  --ink: #0a1020;        /* night sky */
+  --ink-2: #111a2e;      /* raised band */
+  --ink-3: #1a2540;      /* cards, rules */
+  --fog: #c7d1e2;        /* body text */
+  --fog-dim: #8c99b3;    /* captions */
+  --lantern: #f2a93b;    /* lantern amber, the accent */
+  --sea: #4fc1b0;        /* sea teal */
+  --star: #b79cff;       /* fallen-star violet */
+  --display: "Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
+  --body: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--fog); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--lantern); }
+:focus-visible { outline: 2px solid var(--lantern); outline-offset: 3px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Hero */
+.hero { position: relative; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); overflow: hidden; background: var(--ink); }
+.hero img { width: 100%; height: clamp(420px, 62vw, 680px); object-fit: cover; object-position: 60% 40%; opacity: .85; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,32,.15) 0%, rgba(10,16,32,.35) 55%, var(--ink) 100%); }
+.hero-text { position: absolute; inset: auto 0 0 0; z-index: 1; padding-block: 0 48px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--lantern); }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(48px, 10vw, 120px); line-height: .95; margin: 10px 0 14px; color: var(--lantern); letter-spacing: .02em; text-shadow: 0 0 40px rgba(242,169,59,.35), 0 3px 0 #3a2208; }
+.hero p.lede { font-size: clamp(19px, 2.4vw, 26px); max-width: 30ch; margin: 0; color: #e7ecf5; text-wrap: balance; }
+
+/* Intro facts */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ink-3); border: 1px solid var(--ink-3); border-radius: 10px; overflow: hidden; margin-block: 8px 0; }
+.fact { background: var(--ink-2); padding: 20px 18px; min-width: 0; }
+.fact b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 14px; color: var(--fog-dim); }
+
+section { padding-block: 72px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; color: #fff; margin: 8px 0 18px; text-wrap: balance; }
+h3 { font-size: 19px; color: #fff; margin: 0 0 6px; }
+p { max-width: 62ch; }
+.muted { color: var(--fog-dim); }
+
+/* Feature bands */
+.band { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: center; }
+.band.flip { grid-template-columns: 1fr 1.25fr; }
+.band.flip .shot { order: 2; }
+.band > div { min-width: 0; }
+.shot img { border-radius: 10px; border: 1px solid var(--ink-3); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.shot figcaption { font-size: 13px; color: var(--fog-dim); margin-top: 10px; }
+.points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+.points li { padding-left: 22px; position: relative; }
+.points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; transform: rotate(45deg); background: var(--accent, var(--lantern)); }
+.sea { --accent: var(--sea); } .sea .eyebrow { color: var(--sea); }
+.star { --accent: var(--star); } .star .eyebrow { color: var(--star); }
+
+/* Tier ladder */
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; }
+.rung { background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 8px; padding: 14px; min-width: 0; }
+.rung .cost { font-family: var(--mono); font-size: 13px; color: var(--lantern); font-variant-numeric: tabular-nums; }
+.rung h3 { font-size: 16px; margin-top: 4px; }
+.rung p { font-size: 14px; margin: 4px 0 0; color: var(--fog-dim); }
+
+/* Start steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; counter-reset: s; }
+.step { background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 10px; padding: 20px; min-width: 0; counter-increment: s; }
+.step::before { content: counter(s); font-family: var(--display); font-size: 28px; color: var(--lantern); display: block; line-height: 1; margin-bottom: 10px; }
+.step p { margin: 0; font-size: 15px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--ink-3); color: #e9eef8; padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* Controls */
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+.controls > div { min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--fog-dim); padding: 0 0 8px; }
+td { padding: 9px 0; border-top: 1px solid var(--ink-3); vertical-align: top; }
+td:first-child { width: 42%; padding-right: 12px; }
+kbd { font-family: var(--mono); font-size: 13px; background: var(--ink-3); border: 1px solid #2c3a5c; border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; color: #fff; white-space: nowrap; }
+
+/* Path */
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 26px; border-top: 2px solid var(--ink-3); }
+.path div { padding: 16px 14px 0 0; position: relative; min-width: 0; }
+.path div::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--lantern); }
+.path div:last-child::before { background: var(--star); border-color: var(--star); box-shadow: 0 0 14px var(--star); }
+.path h3 { font-size: 16px; }
+.path p { font-size: 14px; margin: 4px 0 0; color: var(--fog-dim); }
+
+.feedback { background: linear-gradient(135deg, var(--ink-2), #17203a); border: 1px solid var(--ink-3); border-radius: 14px; padding: 32px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+.feedback > div { min-width: 0; }
+footer { padding-block: 40px 56px; color: var(--fog-dim); font-size: 14px; border-top: 1px solid var(--ink-3); }
+
+@media (max-width: 860px) {
+  .band, .band.flip, .controls, .feedback { grid-template-columns: 1fr; gap: 26px; }
+  .band.flip .shot { order: 0; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .ladder { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: 1fr; }
+  .path { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink-3); margin-left: 6px; }
+  .path div { padding: 0 0 18px 22px; }
+  .path div::before { top: 4px; left: -8px; }
+  section { padding-block: 52px; }
+}
+/* Install walkthrough */
+.install { display: grid; gap: 18px; margin-top: 28px; }
+.istep { display: grid; grid-template-columns: auto 1fr minmax(0, 340px); gap: 24px; align-items: start; background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 12px; padding: 24px; }
+.istep > div { min-width: 0; }
+.inum { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--lantern); width: 44px; }
+.itext h3 { font-size: 20px; margin: 4px 0 8px; }
+.itext p { margin: 0 0 10px; font-size: 16px; }
+.mock { background: #1b1f27; border: 1px solid #333a46; border-radius: 8px; padding: 14px; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: #dfe3ea; }
+.mfile { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; background: #2a3240; }
+.mzip { width: 16px; height: 18px; border-radius: 2px; background: linear-gradient(90deg, #e8c25b 0 45%, #9a7a2a 45% 55%, #e8c25b 55%); flex: none; }
+.mmenu { margin: 8px 0 0 24px; background: #2b2f37; border: 1px solid #3a404c; border-radius: 6px; padding: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.mmenu div, .mrow { padding: 5px 10px; border-radius: 4px; }
+.mhl { background: #3b5a86; color: #fff; }
+.mdir::before { content: ""; display: inline-block; width: 14px; height: 11px; margin-right: 8px; background: #e7b84a; border-radius: 2px; vertical-align: -1px; }
+.mexe::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 9px; background: var(--lantern); transform: rotate(45deg); vertical-align: -1px; }
+.mock.smart { background: #0f5ca8; border-color: #1d6fc0; color: #fff; padding: 20px; }
+.sstitle { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.sstext { font-size: 13px; line-height: 1.5; opacity: .95; }
+.sslink { margin: 12px 0 18px; text-decoration: underline; font-weight: 600; outline: 2px solid var(--lantern); outline-offset: 3px; display: inline-block; border-radius: 2px; }
+.ssfoot { display: flex; justify-content: flex-end; gap: 8px; }
+.ssbtn { border: 1px solid #fff; padding: 5px 16px; font-size: 13px; }
+.ssbtn.ghost { border-style: dashed; opacity: .75; }
+.trouble { margin-top: 28px; }
+.trouble h3 { font-size: 20px; }
+@media (max-width: 860px) {
+  .istep { grid-template-columns: auto 1fr; }
+  .istep .mock { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: glow 4.5s ease-in-out infinite; }
+  @keyframes glow { 50% { text-shadow: 0 0 60px rgba(242,169,59,.55), 0 3px 0 #3a2208; } }
+}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <img src="img/hero_v2.jpg" alt="The fallen star: a towering faceted crystal glowing cyan and violet in the crater">
+  <div class="hero-text">
+    <div class="wrap">
+      <div class="eyebrow">Playtest build v0.1 &middot; Windows</div>
+      <h1>LANTERNFALL</h1>
+      <p class="lede">A star fell into the bay. The Drowned came with the tide. Hold the town, round after round.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="facts" aria-label="At a glance">
+      <div class="fact"><b>9</b><span>areas of an island fishing town, from the harbour to a crypt under the chapel</span></div>
+      <div class="fact"><b>9</b><span>weapons, from the Brass Pistol to the Starbow</span></div>
+      <div class="fact"><b>&infin;</b><span>rounds. The Drowned get tougher every one</span></div>
+      <div class="fact"><b>1</b><span>Keeper waiting in the lamp room, if you can reach him</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow" id="install">Getting started</div>
+      <h2>Install and play</h2>
+      <p>You need a Windows 10 or 11 PC (64-bit). The download is one zip file named like <code>Lanternfall_Win_&hellip;_release.zip</code>, about 50 MB.</p>
+
+      <div class="install">
+        <div class="istep">
+          <div class="inum">1</div>
+          <div class="itext">
+            <h3>Unzip the whole folder</h3>
+            <p>Find the zip in your <b>Downloads</b> folder. <b>Right-click</b> it, choose <b>Extract All&hellip;</b>, and click <b>Extract</b>. Windows makes a new folder next to the zip and opens it.</p>
+            <p class="muted">Don't double-click into the zip and run the game from there. Windows can show the files inside a zip, but the game won't start properly until it's extracted.</p>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mfile"><span class="mzip"></span>Lanternfall_Win_&hellip;_release.zip</div>
+            <div class="mmenu">
+              <div>Open</div><div>Open with&hellip;</div><div class="mhl">Extract All&hellip;</div><div>Copy as path</div><div>Properties</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="istep">
+          <div class="inum">2</div>
+          <div class="itext">
+            <h3>Open the folder and run the game</h3>
+            <p>Inside you'll find <code>Lanternfall.exe</code>, a <code>Lanternfall_Data</code> folder, <code>UnityPlayer.dll</code> and <code>HOW_TO_PLAY.txt</code>. Double-click <b>Lanternfall.exe</b>.</p>
+            <p class="muted">Keep these files together in the same folder. If you move the game, move the whole folder.</p>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mrow mdir">Lanternfall_Data</div>
+            <div class="mrow mdir">MonoBleedingEdge</div>
+            <div class="mrow mexe mhl">Lanternfall.exe</div>
+            <div class="mrow">UnityPlayer.dll</div>
+            <div class="mrow">HOW_TO_PLAY.txt</div>
+          </div>
+        </div>
+
+        <div class="istep">
+          <div class="inum">3</div>
+          <div class="itext">
+            <h3>Get past &ldquo;Windows protected your PC&rdquo;</h3>
+            <p>The first time you run it, Windows may show a blue <b>Microsoft Defender SmartScreen</b> screen. That happens because the game is new and isn't code-signed yet, not because anything is wrong with it.</p>
+            <p>Click <b>More info</b>. A <b>Run anyway</b> button appears at the bottom. Click it. Windows only asks once.</p>
+          </div>
+          <div class="mock smart" aria-hidden="true">
+            <div class="sstitle">Windows protected your PC</div>
+            <div class="sstext">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+            <div class="sslink">More info</div>
+            <div class="ssfoot"><span class="ssbtn ghost">Run anyway</span><span class="ssbtn">Don't run</span></div>
+          </div>
+        </div>
+
+        <div class="istep">
+          <div class="inum">4</div>
+          <div class="itext">
+            <h3>Press Play</h3>
+            <p>After the studio logo, the main menu appears over the town. Press <b>Play</b>. Mouse and keyboard are recommended; a gamepad works too. Hold <kbd>Tab</kbd> any time for the field guide, and check <b>Settings &gt; Video</b> to pick Low, Medium or High.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="trouble">
+        <h3>If it doesn't start</h3>
+        <ul class="points">
+          <li><b>Nothing happens or it closes at once:</b> make sure you extracted the zip and that <code>Lanternfall_Data</code> sits next to <code>Lanternfall.exe</code>.</li>
+          <li><b>Your antivirus removed or blocked it:</b> restore the file from its quarantine and allow it, or extract the zip again into a folder your antivirus trusts.</li>
+          <li><b>No &ldquo;Run anyway&rdquo; button:</b> click the small <b>More info</b> link first. On some work PCs an administrator has turned the option off; try a personal PC.</li>
+          <li><b>&ldquo;This app can't run on your PC&rdquo;:</b> the build is for 64-bit Windows on Intel or AMD. Tell us your PC model.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band">
+      <figure class="shot"><img src="img/drowned_v2.jpg" alt="A crowd of Drowned lunging at the camera outside the Harbour net shed"><figcaption>They come through the windows first, then straight for you.</figcaption></figure>
+      <div>
+        <div class="eyebrow">The loop</div>
+        <h2>Every shot pays</h2>
+        <p>You start in the Harbour with a pistol and 500 points. Each round the Drowned break through boarded windows and come for you. Every hit and every kill earns points.</p>
+        <ul class="points">
+          <li>Rebuild window boards between hits for extra points and a breather.</li>
+          <li>Spend points on doors to open new areas, guns chalked on the walls, and the Castaway Chest.</li>
+          <li>Kills drop star shards. Fill the bar to level up and pick 1 of 3 upgrades for the rest of the run.</li>
+          <li>Go down and you lose your perks. A Second Wind tonic gets you back up.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band flip">
+      <figure class="shot"><img src="img/drowned.jpg" alt="A lineup of Drowned variants: a Dockhand in a slicker, a tall cowled Netter, a bloated Floater, a low green Tidecrawler and the shell-backed Bellringer"><figcaption>Dockhand, Netter, Floater, Tidecrawler and the Bellringer. No two Drowned look or move quite alike.</figcaption></figure>
+      <div>
+        <div class="eyebrow">The Drowned</div>
+        <h2>Know what's coming</h2>
+        <ul class="points">
+          <li><b>Dockhands</b> shamble, limp and lurch. The town's old workers, still in their oilskins.</li>
+          <li><b>Netters</b> arrive from round 3, draped in torn nets.</li>
+          <li><b>Floaters</b> arrive from round 4. Shoot the glowing bladder for triple damage.</li>
+          <li><b>Tidecrawlers</b> skitter low from round 5 and lunge. Watch for the rear-up.</li>
+          <li><b>Brine Hounds</b> hunt in packs every 5th round. Clear them all for a Full Refill.</li>
+          <li><b>The Bellringer</b> wears a barnacle shell. Its call speeds up everything nearby. Shoot the bell on its back.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band">
+      <figure class="shot"><img src="img/starheart.jpg" alt="A Starheart-tier rifle with a glowing amber-to-ice-blue outline and three lit whetting notches"><figcaption>A rifle at Starheart III +3: Burn and Chill, with three Salt-Whetting notches lit.</figcaption></figure>
+      <div>
+        <div class="eyebrow">Your arsenal</div>
+        <h2>Forge it under a fallen star</h2>
+        <p>Buy guns off the walls or gamble 950 at the Castaway Chest. It moves between four docks; look for the amber flare in the sky. Then take your favourite down to the Star Anvil in the Undercroft, the crypt beneath the chapel (open its gates from the Sunken Tunnels). Tap <kbd>E</kbd> to buy the next tier, hold it to re-roll elements.</p>
+        <div class="ladder">
+          <div class="rung"><div class="cost">5,000</div><h3>Forge I</h3><p>An element (Burn, Chill, Chain or Ricochet) and double ammo.</p></div>
+          <div class="rung"><div class="cost">20,000</div><h3>Twinstar II</h3><p>A second element and more ammo.</p></div>
+          <div class="rung"><div class="cost">45,000</div><h3>Starheart III</h3><p>A neon edge with a heartbeat glow.</p></div>
+          <div class="rung"><div class="cost">12,000+</div><h3>Salt-Whetting</h3><p>Five notches of extra bite.</p></div>
+        </div>
+        <p class="muted" style="margin-top:16px">Forged guns keep up with the Drowned late into a run. The glow on the gun shows its tier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band flip star">
+      <figure class="shot"><img src="img/lighthouse.jpg" alt="The ruined lighthouse rising above its cliff, seen from the stair up from the town"><figcaption>The lighthouse on its cliff, reached by the Lantern Steps or Fisher's Stair.</figcaption></figure>
+      <div>
+        <div class="eyebrow">The quests</div>
+        <h2>Relight the lamp</h2>
+        <p>The island's power runs through the old lighthouse. Climb the cliff, wake the lamp engine and hold out while it warms. Perk machines stay dark until you do.</p>
+        <ul class="points">
+          <li><b>Driftwood Shield:</b> find three parts around town, then build it at a workbench. Hold <kbd>Q</kbd> to block.</li>
+          <li><b>The Starbow:</b> at low tide, star-glass glints in the lighthouse beam. Collect three and forge a bow with four upgrade paths: Lanternflame, Saltglass, Riptide and Abyss.</li>
+          <li><b>Relics:</b> after every 3rd round the tide offers a passive weapon. Pick one and level it up.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--star)">The endgame</div>
+      <h2>Take the lamp room</h2>
+      <p>The main quest leads up the tower to the Keeper. Death in his arena ends the run. Win, and dawn breaks over the island. Then you can keep fighting for as long as you last.</p>
+      <div class="path">
+        <div><h3>Light the lamp</h3><p>Power the town.</p></div>
+        <div><h3>Bend the beam</h3><p>Lock the prisms while the lens is lit.</p></div>
+        <div><h3>Find the logs</h3><p>Three keeper's logs hidden in town.</p></div>
+        <div><h3>Ring at midnight</h3><p>Toll the chapel bell as the beam passes.</p></div>
+        <div><h3>The Keeper</h3><p>Three phases under the great lens.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band sea">
+      <figure class="shot"><img src="img/sea_v2.jpg" alt="The lit lighthouse on its cliff, its beam laying a gold road across the night sea"><figcaption>Once the lamp is lit, its beam sweeps a road of light across the bay.</figcaption></figure>
+      <div>
+        <div class="eyebrow">The island</div>
+        <h2>A town that breathes</h2>
+        <p>Waves roll and foam on every pile and seawall. Wind gusts through the streets, tugging flags, nets and laundry lines. Storms roll in, Brine Tides turn the water teal, and some rounds strike midnight.</p>
+        <ul class="points">
+          <li>Nine areas: Harbour, Chapel Row, Cannery, Salt Flats, Sea Wall &amp; Tide Pools, the Lighthouse, the Sunken Tunnels, the Undercroft and the Crater Shallows.</li>
+          <li>Once the lamp is lit, open the <b>Starlane</b> (2,500, once) in the Crater and ride a ring of star-glass straight up to the lighthouse cliffs and back.</li>
+          <li>Throw a powder flask with <kbd>G</kbd>. A rare Ship's Bell lure from the chest pulls a crowd to it.</li>
+          <li>Three graphics presets. Low is built for laptops with integrated graphics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Controls</div>
+      <h2>Keys to know</h2>
+      <div class="controls">
+        <div>
+          <table>
+            <thead><tr><th>Keyboard &amp; mouse</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Move</td></tr>
+              <tr><td>Left / right mouse</td><td>Fire / aim down sights</td></tr>
+              <tr><td><kbd>R</kbd></td><td>Reload</td></tr>
+              <tr><td><kbd>Shift</kbd> &middot; <kbd>Space</kbd></td><td>Sprint &middot; jump</td></tr>
+              <tr><td><kbd>1</kbd> / <kbd>2</kbd></td><td>Previous / next weapon</td></tr>
+              <tr><td><kbd>E</kbd> (hold)</td><td>Buy, open doors, repair windows, build</td></tr>
+              <tr><td><kbd>V</kbd></td><td>Knife (shield bash while blocking)</td></tr>
+              <tr><td><kbd>Q</kbd> (hold)</td><td>Raise the Driftwood Shield</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th>Specials</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><kbd>4</kbd></td><td>Starbow, once you've earned it</td></tr>
+              <tr><td><kbd>G</kbd></td><td>Powder flask (hold to cook, <kbd>Q</kbd> cancels)</td></tr>
+              <tr><td><kbd>F</kbd></td><td>Ship's Bell lure</td></tr>
+              <tr><td><kbd>Tab</kbd> (hold)</td><td>Field guide: perks, relics, the Anvil, controls</td></tr>
+              <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Pick a card on level-up</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Pause, settings, quit</td></tr>
+              <tr><td>Gamepad</td><td>Right bumper flask, D-pad up lure, D-pad down Starbow, View guide</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band">
+      <figure class="shot"><img src="img/harbour.jpg" alt="Harbour piles with white foam rings in a moonlit teal sea"><figcaption>Where every run begins: the Harbour.</figcaption></figure>
+      <div>
+        <div class="eyebrow">Your first run</div>
+        <h2>Tips from the docks</h2>
+        <ul class="points">
+          <li>Keep repairing windows in the early rounds. It's easy money while you learn the town.</li>
+          <li>Open a route toward the lighthouse early. Perks need its power, and the cliff needs points.</li>
+          <li>Save a powder flask for when you get cornered. You get one back each round.</li>
+          <li>Find a loop you can run in a circle and herd the Drowned behind you.</li>
+          <li>Aim high on Floaters' bladders and on the Bellringer's bell.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="feedback">
+        <div>
+          <div class="eyebrow">Tell us everything</div>
+          <h2 style="font-size:clamp(28px,3.6vw,40px)">What we'd love to hear</h2>
+          <ul class="points">
+            <li>The round you reached and what killed you.</li>
+            <li>Anything confusing: where to go, what something costs, what a machine does.</li>
+            <li>Moments that felt unfair, too easy or boring, and the round they happened in.</li>
+            <li>Your favourite and least favourite gun.</li>
+            <li>Stutters or frame drops. Turn on <i>Settings &gt; Video &gt; Show FPS</i> and tell us the preset, the numbers and your graphics card.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow">If something breaks</div>
+          <p>Send us the log right after it happens. It's overwritten each launch. Paste this into the File Explorer address bar:</p>
+          <p><code>%USERPROFILE%\AppData\LocalLow\Lanternfall Team\Lanternfall\Player.log</code></p>
+          <p class="muted">Player-prev.log next to it is the session before. A screenshot and one sentence on what you were doing help a lot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Lanternfall &middot; playtest build v0.1 &middot; solo for now, co-op is next. Thanks for holding the line.</div>
+</footer>
+
+</body>
+</html>
