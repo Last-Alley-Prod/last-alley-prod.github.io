@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Lanternfall: a round-based survival shooter on a sea-battered island where a star fell into the bay. By Last Alley Interactive.">
+<title>Lanternfall by Last Alley Interactive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a launch-film scroll. Full-bleed hero on the fallen star, then big cinematic image bands with short captions,
+   a four-path colour strip, a feature grid, and a studio sign-off. Single dark look by choice: the game is set at night. */
+:root {
+  --night: #070b18;        /* sky */
+  --deep: #0d1428;         /* raised bands */
+  --rule: #1d2742;         /* hairlines */
+  --mist: #c9d3e6;         /* body */
+  --dim: #8792ab;          /* captions */
+  --white: #f4f6fb;
+  --star: #a98bff;         /* fallen-star violet */
+  --glass: #6fe3e0;        /* star-glass cyan */
+  --amber: #f3ad45;        /* lantern amber */
+  --display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--night); color: var(--mist); font-family: var(--body); font-size: 18px; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--amber); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 760px; }
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--glass); }
+h1, h2, h3 { font-family: var(--display); color: var(--white); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(44px, 7vw, 92px); font-weight: 900; line-height: .92; }
+h3 { font-size: 26px; font-weight: 800; line-height: 1; }
+p { max-width: 62ch; }
+
+/* Hero */
+.hero { position: relative; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); overflow: hidden; }
+.hero img { width: 100%; height: clamp(460px, 64vw, 760px); object-fit: cover; object-position: 50% 35%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 30%, transparent 30%, rgba(7,11,24,.55) 70%), linear-gradient(180deg, transparent 50%, var(--night) 98%); }
+.hero .wrap { position: absolute; inset: auto 0 0 0; z-index: 1; padding-block: 0 56px; text-align: center; }
+.hero .studio { font-family: var(--mono); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--white); opacity: .85; }
+.hero h1 { font-size: clamp(64px, 14vw, 190px); font-weight: 900; line-height: .82; margin: 14px 0 18px; color: var(--white); text-shadow: 0 0 60px rgba(169,139,255,.45); }
+.hero p { margin: 0 auto; font-size: clamp(19px, 2.4vw, 26px); color: var(--white); max-width: 34ch; }
+
+/* Statement */
+.statement { padding-block: 96px 72px; text-align: center; }
+.statement p { margin: 18px auto 0; font-size: 21px; color: var(--mist); }
+.statement h2 span { color: var(--star); }
+
+/* Cinema bands */
+.cinema { padding-block: 40px; }
+.cinema figure { margin: 0; }
+.cinema img { width: 100%; border-radius: 14px; border: 1px solid var(--rule); }
+.cinema .cap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: end; margin-top: 28px; }
+.cinema .cap > div { min-width: 0; }
+.cinema .cap p { margin: 0; color: var(--mist); }
+
+/* Pair */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pair img { border-radius: 12px; border: 1px solid var(--rule); }
+.pair figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; }
+.pair figure { margin: 0; min-width: 0; }
+
+/* Paths */
+.paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; }
+.path { border-radius: 12px; padding: 22px 18px 20px; background: var(--deep); border: 1px solid var(--rule); border-top: 4px solid var(--c); min-width: 0; }
+.path h3 { color: var(--c); font-size: 30px; }
+.path p { font-size: 15px; margin: 8px 0 0; color: var(--mist); }
+
+/* Feature grid */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; margin-top: 34px; }
+.cell { background: var(--deep); padding: 26px 24px; min-width: 0; }
+.cell .n { font-family: var(--display); font-weight: 900; font-size: 54px; line-height: 1; color: var(--amber); font-variant-numeric: tabular-nums; }
+.cell h3 { margin-top: 8px; font-size: 22px; }
+.cell p { font-size: 15px; margin: 6px 0 0; color: var(--dim); }
+
+section { padding-block: 72px; }
+
+/* Studio */
+.studio-band { background: linear-gradient(180deg, var(--night), #0b1020 40%, var(--night)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.studio-band .wrap { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; padding-block: 88px; }
+.mark { width: 168px; height: 168px; border-radius: 22px; background: var(--deep); border: 1px solid var(--rule); display: grid; place-items: center; }
+.mark svg { width: 118px; height: 118px; }
+.studio-band h2 { font-size: clamp(40px, 6vw, 76px); }
+.studio-band p { color: var(--mist); }
+
+.cta { text-align: center; padding-block: 96px 80px; }
+.cta p { margin: 16px auto 0; }
+.badge { display: inline-block; margin-top: 26px; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--night); background: var(--amber); padding: 12px 22px; border-radius: 999px; }
+footer { padding-block: 28px 48px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--rule); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .cinema .cap, .pair, .studio-band .wrap { grid-template-columns: 1fr; gap: 22px; }
+  .paths { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+  section { padding-block: 52px; }
+  .mark { width: 120px; height: 120px; }
+  .mark svg { width: 84px; height: 84px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: pulse 5s ease-in-out infinite; }
+  @keyframes pulse { 50% { text-shadow: 0 0 90px rgba(169,139,255,.7); } }
+}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <img src="img/heart.jpg" alt="A towering faceted star fragment glowing cyan and violet in the crater where it fell">
+  <div class="wrap">
+    <div class="studio">Last Alley Interactive presents</div>
+    <h1>Lanternfall</h1>
+    <p>A star fell into the bay. The tide brought back the drowned. Hold the town until dawn.</p>
+  </div>
+</header>
+
+<main>
+  <section class="statement">
+    <div class="wrap narrow">
+      <div class="kicker">Round-based survival &middot; first person</div>
+      <h2>One island. <span>Endless</span> nights.</h2>
+      <p>Lanternfall is a round-based survival shooter set in a sea-battered fishing town. Every round the Drowned climb out of the water and come for you. Spend what you earn to open the town, arm yourself and uncover what fell from the sky.</p>
+    </div>
+  </section>
+
+  <section class="cinema">
+    <div class="wrap">
+      <figure><img src="img/drowned.jpg" alt="Five Drowned in a lineup: an oilskinned Dockhand, a cowled Netter, a bloated Floater, a low Tidecrawler and the shell-backed Bellringer"></figure>
+      <div class="cap">
+        <div><div class="kicker">The Drowned</div><h3 style="margin-top:8px;font-size:40px">The whole town came back</h3></div>
+        <p>Dockhands still in their oilskins. Netters draped in torn mesh. Bloated Floaters, skittering Tidecrawlers and the Bellringer, whose toll drives the rest into a frenzy. Every one looks and moves a little differently: its walk, its limp, the way it falls.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cinema">
+    <div class="wrap">
+      <figure><img src="img/forge.jpg" alt="The Star Anvil in a lantern-lit crypt, a brass pistol floating above it as the hammer lands and star crystals flare"></figure>
+      <div class="cap">
+        <div><div class="kicker">The Star Anvil</div><h3 style="margin-top:8px;font-size:40px">Forge it under a fallen star</h3></div>
+        <p>Deep in a crypt beneath the chapel, an anvil sits split open by star-glass. Bring it a gun and it comes back burning, freezing or crackling with chained lightning. Forge it again for a second element, then a third tier that pulses like a heartbeat. The glow on the weapon tells everyone how far you've taken it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="pair">
+        <figure><img src="img/pistol.jpg" alt="The Brass Pistol, side view: engraved brass slide, driftwood grip, lanyard ring"><figcaption>The Brass Pistol. Every run starts with it.</figcaption></figure>
+        <figure><img src="img/harpoon.jpg" alt="The Longshore Harpoon, side view: whalebone scrimshaw panel, line reel and spear"><figcaption>The Longshore Harpoon. Spears straight through a line of them.</figcaption></figure>
+      </div>
+      <div class="pair" style="margin-top:20px">
+        <figure><img src="img/chest.jpg" alt="The Castaway Chest open, a rifle rolling above a glowing hoard of star shards"><figcaption>The Castaway Chest washes up somewhere new. Follow the flare. If luck is with you, it gives up the Lantern of the Deep, a relic that hurls chaining bolts of deep-sea light, or a Ship's Bell lure that rings the Drowned in close before it bursts.</figcaption></figure>
+        <figure><img src="img/dockhands.jpg" alt="Six Dockhands, each with a different coat, hat and build"><figcaption>No two Drowned the same.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">The Starbow</div>
+      <h2 style="margin-top:10px">Four paths. One bow.</h2>
+      <p style="margin-top:18px">Gather star-glass at low tide and forge a bow from it. Then choose what it becomes. Each path has its own quest, its own power and its own colour on the bow in your hands.</p>
+      <div class="paths">
+        <div class="path" style="--c:#f3ad45"><h3>Lanternflame</h3><p>Full draws burst into fire and leave burning ground that spreads from one Drowned to the next.</p></div>
+        <div class="path" style="--c:#cfeffc"><h3>Saltglass</h3><p>A cone of crystal shards erupts where the arrow lands.</p></div>
+        <div class="path" style="--c:#45c9b4"><h3>Riptide</h3><p>A wave knocks the crowd back and leaves them drenched and slow.</p></div>
+        <div class="path" style="--c:#a98bff"><h3>Abyss</h3><p>A gravity well drags them together and crushes them.</p></div>
+      </div>
+      <div class="pair" style="margin-top:24px">
+        <figure><img src="img/lantern.jpg" alt="The Starbow drawn and glowing amber on the Lanternflame path"><figcaption>Lanternflame, fully drawn.</figcaption></figure>
+        <figure><img src="img/abyss.jpg" alt="The Starbow drawn and glowing violet on the Abyss path"><figcaption>Abyss, fully drawn.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cinema">
+    <div class="wrap">
+      <figure><img src="img/beam.jpg" alt="The relit lighthouse beam laying a road of gold glints across a faceted night sea"></figure>
+      <div class="cap">
+        <div><div class="kicker">The island</div><h3 style="margin-top:8px;font-size:40px">A town that breathes</h3></div>
+        <p>Relight the lighthouse and its beam sweeps the bay again. Waves break on the piles, wind tugs at flags and laundry lines, storms roll in and some rounds strike midnight. Under the chapel, a crypt glows with ship's lanterns. In the crater, a ring of star-glass will carry you to the cliffs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">What's in the build</div>
+      <h2 style="margin-top:10px">Everything you'll find</h2>
+      <div class="grid">
+        <div class="cell"><div class="n">9</div><h3>Weapons</h3><p>From the Brass Pistol to the Starbow, plus the chest's rare power weapon, the Lantern of the Deep.</p></div>
+        <div class="cell"><div class="n">9</div><h3>Areas</h3><p>The Harbour, Chapel Row, the Cannery, the lighthouse cliffs, the tunnels, the Undercroft crypt and the crater.</p></div>
+        <div class="cell"><div class="n">4</div><h3>Relics</h3><p>Passive weapons offered by the tide every few rounds.</p></div>
+        <div class="cell"><div class="n">16</div><h3>Run upgrades</h3><p>Collect star shards, level up, pick one of three.</p></div>
+        <div class="cell"><div class="n">6</div><h3>Perk tonics</h3><p>Powered by the lighthouse. Lose them if you go down.</p></div>
+        <div class="cell"><div class="n">2</div><h3>Throwables</h3><p>Powder flasks from the wall racks, and the Ship's Bell lure that only the Castaway Chest gives up.</p></div>
+        <div class="cell"><div class="n">1</div><h3>Keeper</h3><p>Three phases in the lamp room. Win and dawn breaks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-band" aria-label="About the studio">
+    <div class="wrap">
+      <div style="grid-column:1 / -1">
+        <div class="kicker">The studio</div>
+        <h2 style="margin-top:10px">Last Alley Interactive</h2>
+        <p>Lanternfall is made by Last Alley Interactive. Every name, place, creature and quest on the island is our own. This is the first public playtest, and what players tell us shapes what comes next.</p>
+        <p class="muted" style="color:var(--dim)">Co-op is next on the road map.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap narrow">
+      <h2>Light the lamp.</h2>
+      <p>Lanternfall is in playtesting now on Windows. Ask Last Alley Interactive for a build and tell us how far you got.</p>
+      <span class="badge">Playtest build v0.1 &middot; Windows</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; Last Alley Interactive. Lanternfall is a work in progress; everything shown is from the current playtest build.</span><span>Screens captured in game.</span></div>
+</footer>
+
+</body>
+</html>
