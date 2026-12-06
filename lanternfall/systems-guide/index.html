@@ -234,6 +234,10 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <p>Restart, Retry and Quit to menu reload the whole scene (<code>RoundManager.Restart()</code>), which is the simplest way to guarantee a clean slate. Because a reload destroys every object, the one value that must survive, "land in the menu or straight in a run?", sits in a tiny static: <code>Core/SessionLaunch.cs</code> (<code>Request</code> before reload, <code>Consume</code> in <code>GameManager.Awake</code>).</p>
 <h3 id="pausing">Pausing</h3>
 <p>Any system that needs a pause (pause menu, level-up cards, path cards, game over) calls <code>GameManager.Pause.RequestPause(owner)</code> and later <code>ReleasePause(owner)</code>. The game is paused while <b>any</b> owner holds it, so overlapping modals can't un-pause each other (a reference-counted lock). The policy is <code>FreezeWorld</code> in solo (timeScale 0 + input gate). For co-op it can become <code>Overlay</code> (only that player's input is gated) without changing any caller. <code>Player/InputGate.cs</code> is the matching input lock, with a short "fire block" after unpausing so the click that closed a menu doesn't also fire the gun.</p>
+<h3 id="one-owner-for-the-game-clock">One owner for the game clock</h3>
+<p>Several systems want to slow or stop time: the pause, hit stop, the soft slow-motion before a level-up card, debug slow-mo. If each wrote <code>Time.timeScale</code> directly, whichever ran last would win and a pause could be undone by a hit stop ending. So <code>Core/TimeScaleService.cs</code> is the <b>only</b> writer, and a grep test fails any other <code>Time.timeScale =</code>. Each system <i>claims</i> a scale with an owner, a priority, an optional end time and an optional ease-in ramp. The plain <code>Core/TimeScaleStack.cs</code> resolves the live claims to the minimum, and the service writes it only when it changes. The pause service is just one more claimant (scale 0). It is the same "one owner for shared state" idea as <code>SkyDirector</code>, applied to the clock.</p>
+<h3 id="intros-that-don-t-pause">Intros that don't pause</h3>
+<p>Each new run opens with a ~3.4 s arrival shot (<code>UI/Intro/ArrivalIntro</code>, timings in plain <code>IntroTimeline</code>/<code>IntroRules</code>). It doesn't pause the game. It gates input, holds the round start through <code>RoundManager.HoldRounds</code> (now multi-owner, like the pause) and moves only the camera, so the player body never leaves the spawn. Any key skips it. The studio-logo video before the first menu works the same way, through <code>UI/Intro/StudioIntro</code> and plain <code>StudioIntroRules</code>, which handle skip, a frozen video and errors.</p>
 </section>
 <section class="g-sec" id="the-player">
 <h2><span class="num">3</span>The player</h2>
@@ -242,6 +246,7 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <li><b>Movement:</b> <code>Player/FirstPersonController.cs</code> uses Unity's <code>CharacterController</code> (a capsule with collide-and-slide movement, no rigid-body physics) and the <b>new Input System</b> (<code>Assets/InputSystem_Actions.inputactions</code>: named actions like Fire, Aim and Interact, bound to keyboard and gamepad). It includes a wall guard, so a crowd pushing the capsule can't squeeze it through thin walls.</li>
 <li><b>Health:</b> <code>Player/PlayerHealth.cs</code> handles damage, regen, the downed state and Second Wind. Enemy melee arrives as <code>TakeDamage(amount, attackerPos)</code> so the HUD can show which direction a hit came from.</li>
 <li><b>Interaction:</b> <code>Interaction/PlayerInteractor.cs</code> + <code>Interactable.cs</code>. Doors, wall buys, machines and quest objects are interactables with a prompt and a hold time.</li>
+<li><b>First-person arms and reloads:</b> the view model's left arm is a three-joint chain (<code>Weapons/ViewModelHandRig</code>). Per-gun key tables in plain <code>Weapons/SupportHandBeats</code> say where the hand should be at each moment of the reload. <code>SupportHandMath</code> solves the elbow with <b>two-bone inverse kinematics</b> (given shoulder, hand and two bone lengths, find the elbow). It's visual only: reload times and sounds are unchanged. An editor check, <code>Editor/Kit/KitSupportChecks</code>, fills each gun with small voxels and samples every reload frame, so a hand passing through the gun fails a test.</li>
 </ul>
 </section>
 <section class="g-sec" id="combat-from-trigger-pull-to-damage">
@@ -257,6 +262,20 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 </ol>
 <p><code>DamageKind</code> (<code>Bullet</code>, <code>Melee</code>, <code>Explosive</code>, <code>PowerUp</code>, <code>Element</code>, <code>Relic</code>) is how downstream code tells hits apart: element ticks pay no hit points, power-up kills drop nothing, relic hits never proc elements, and so on. Enforcing those rules in one enum keeps them out of a dozen <code>if</code> chains.</p>
 <p>Other weapon types plug into the same pipeline: the Starbow (<code>Scripts/Starbow/</code>, hold-to-draw hitscan), grenades and the lure (<code>Scripts/Grenades/</code>, <code>Scripts/Lure/</code>, kinematic sweeps + <code>BlastRules</code> falloff), and the Lantern (<code>Scripts/Lantern/</code>, pooled bolts that chain).</p>
+<h3 id="build-families-and-chain-reactions">Build families and chain reactions</h3>
+<p>Level-up cards belong to <b>families</b> (Fire, Blast, Storm, Precision, Frost, Tide, Blade, Guard). <code>Shards/Family/FamilyTracker</code> (per player) counts family points from cards, Anvil elements and relics. Plain <code>FamilyRules</code> turns points into offer weights, a guaranteed keystone card at 3 points, and set bonuses at 3 and 5.</p>
+<p>Many family effects cause more damage: a kill bursts, an arc forks, a shard of ice hits a neighbour. Done naively, one shot into a crowd could set off hundreds of hits in one frame, or loop forever. So every reaction is queued in <code>Shards/Family/ReactionBudget</code> instead of applied on the spot:</p>
+<ul>
+<li>at most 8 reaction hits per frame per player, with a 64-entry queue;</li>
+<li>each generation waits 0.10 s, so a chain spreads visibly instead of resolving instantly;</li>
+<li>each <code>ReactionKind</code> has a depth cap, and some never recurse.</li>
+</ul>
+<p>It's a bounded work queue with back-pressure, the same pattern you'd use for fan-out in a server. Reaction kills pay kill points only, so a chain can't farm the economy.</p>
+<h3 id="crits-and-death-launches">Crits and death launches</h3>
+<ul>
+<li><b>Crits:</b> <code>DamageInfo</code> carries <code>IsCrit</code> and a <code>CritTier</code>. Plain <code>Feel/HitFlairRules</code> picks one look for all of them (gold number, crack sound, burst), whether the crit came from a headshot, a card or a pact.</li>
+<li><b>Death launches</b> (<code>Enemies/DeathLaunchRules</code>, <code>Zombie.Launch.cs</code>): a killed Drowned is thrown by the hit. The push is clamped to the NavMesh, ledges and the boss arena's stair hole, and shared out by <code>Enemies/KnockbackBudget</code> so a fast gun can't shove a crowd across the map. The death still takes 0.22 s, as before.</li>
+</ul>
 </section>
 <section class="g-sec" id="enemies-and-ai">
 <h2><span class="num">5</span>Enemies and AI</h2>
@@ -269,6 +288,7 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <p>Unity's <b>NavMesh</b> is a precomputed polygon mesh of walkable floor. A <code>NavMeshAgent</code> component does A* on it plus local steering and avoidance; you set a destination and it walks there. Our town is generated, so the NavMesh is baked at load by <code>World/RuntimeNavMeshBaker.cs</code>. Props that must not block it get a <code>NavMeshModifier</code> set to ignore them. Solid props get a "Not Walkable" volume.</p>
 <h3 id="animation-without-an-animator">Animation without an Animator</h3>
 <p>Most games use Unity's Animator with authored clips. Ours is <b>procedural</b>: <code>Enemies/DrownedAnimator.cs</code> and <code>Enemies/CreatureMotion.cs</code> compute limb rotations every frame from walk speed, a seeded per-enemy personality, damped springs (head lag, arm lag) and fixed timing envelopes (wind-ups, hit reactions, deaths). It's math-driven, testable, and costs nothing to author. Tests pin the attack timings so animation changes can't change gameplay.</p>
+<p>Variety comes from seeded choices, not more clips. <code>Enemies/DrownedPoseRules.cs</code> gives each individual a gait style (shamble, limp, stiff lurch, stagger and others), idle habits, turning, three ways to tear a board and climb in, several attack swings and several deaths. Stride times cadence always equals the agent's real speed, so feet don't slide. Every living pose is soft-clamped to the hit-zone envelope (<code>PoseEnvelope</code>), because the colliders that take damage must stay where the tests pin them.</p>
 <h3 id="variants-pooling-and-look">Variants, pooling and look</h3>
 <ul>
 <li>One prefab carries every Drowned variant's rig. <code>EnemyVariant</code> ScriptableObjects (<code>Data/Enemies/Variant_*.asset</code>) pick the rig and tune speed, health and weak points.</li>
@@ -279,6 +299,8 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <ul>
 <li><b>The Keeper</b> (<code>Scripts/Keeper/</code>) follows the same split: plain classes <code>KeeperBrain</code>, <code>KeeperAttackScheduler</code>, <code>CarapaceRules</code> and <code>KeeperGeometry</code> decide everything. <code>KeeperBoss</code> and <code>KeeperRig</code> apply it to the scene.</li>
 <li><b>Hounds and the Bellringer</b> are <code>Zombie</code> partials with their own schedules in <code>Scripts/Waves/</code>.</li>
+<li><b>The Tidecaller</b> (<code>Zombie.Tidecaller.cs</code>, plain <code>Enemies/TidecallerRules</code>) is an elite summoner with a weak-point conch. It is rig 5 on the same Drowned prefab, so it uses the shared pool.</li>
+<li><b>Elites</b> (<code>Scripts/Elites/</code>) are not a new enemy type. They are a <b>mark</b> on a normal Drowned: <code>Zombie.Elite.cs</code> holds it, and it is cleared every time the pool hands the enemy out again, so no state leaks into the next spawn. Plain <code>EliteRules</code> and <code>EliteSchedule</code> decide health, resistances and when elites appear. Affixes (Armoured, Swift, Bloated, Glowing) are small rule classes such as <code>BloatRules</code> and <code>ElitePulseRules</code>. <code>EliteDirector</code> just applies them and adds the crown.</li>
 </ul>
 </section>
 <section class="g-sec" id="rounds-and-spawning">
@@ -290,6 +312,13 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <li><code>Waves/VariantMix.cs</code> decides which Drowned variant each spawn is, by round.</li>
 </ul>
 <p>Special rounds and events are partials and schedules: hound rounds every 5th round (<code>HoundSchedule</code>), the Bellringer (<code>BellringerSchedule</code>), quest surges, boss-fight adds that never touch round counts, and relic offers every 3rd round.</p>
+<p>Later run events follow the same shape: a plain <b>schedule</b> (which round), a plain <b>placer</b> (where, from fixed marker spots and a seed), a thin <b>director</b> that runs it, and per-player state on the player.</p>
+<div class="tbl"><table><thead><tr><th>Event</th><th>Code</th><th>What it adds to the round</th></tr></thead><tbody>
+<tr><td>Drowned Altars</td><td><code>Scripts/Altars/</code>: <code>AltarSchedule</code>, <code>AltarPlacer</code>, <code>AltarDirector</code> (+ <code>.Bounty</code>, <code>.Lockdown</code> partials)</td><td>A risk-for-reward pact. Bounty spawns a Tidecaller the round must wait for. Lockdown is a 60 s hold-the-ring surge.</td></tr>
+<tr><td>Elites</td><td><code>Scripts/Elites/</code>, <code>RoundManager.Elites.cs</code></td><td>An elite replaces one of the round's own spawns, so the round's count stays the same.</td></tr>
+<tr><td>Wreck crates</td><td><code>Scripts/Wrecks/</code>: <code>WreckSchedule</code>, <code>WreckPlacer</code>, <code>WreckHold</code></td><td>Washed-up loot you hold E to open while the round goes on.</td></tr>
+</tbody></table></div>
+<p>The rule that keeps this manageable: extra enemies from a fight or a surge are <b>fight-owned</b> (<code>RoundManager.FightAdds.cs</code>, <code>RoundManager.Lockdown.cs</code>). They spawn under the same alive cap but never change "how many are left this round", so no event can stall or skip a round by accident. Another event can hold the round start through the multi-owner <code>HoldRounds</code>.</p>
 </section>
 <section class="g-sec" id="economy-and-progression">
 <h2><span class="num">7</span>Economy and progression</h2>
@@ -300,7 +329,8 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <li><b>Late-game scaling, "Starlit Edge"</b> (<code>Anvil/EdgeRules.cs</code>): a forged gun's hit adds a share of <b>the round's normal enemy HP</b>, weighted by fire rate so every gun ends up with a similar time to kill: <code>damage = base x forgeMult + edgeShare(tier) x weight(gun) x EnemyHealth(round) / pellets</code>. Hits-to-kill then levels off instead of growing forever. Using the round's HP rather than the target's max HP avoids "% damage" exploits on tough targets. The Keeper counts the Edge part at x0.8 through <code>DamageInfo.EdgeAmount</code>, so the boss isn't trivialised.</li>
 <li><b>The Anvil upgrade ladder</b> (<code>Anvil/AnvilRules.NextPurchase</code>): Forge → Twinstar (tier II, which adds a second element) → Starheart (tier III) → Salt-Whetting levels 1-5 → maxed. All state is per gun on the player's <code>WeaponUpgrade</code>, with prices in <code>AnvilConfig</code>. One E key does two things: <code>Anvil/TapHoldGate.cs</code> is a small pure state machine that tells a tap (buy the next step) from a hold (re-roll). It also ignores a key that was already held when you arrived, a classic input edge case.</li>
 <li><b>Points ledger and pacing model:</b> this is balancing by simulation, a very transferable idea.<ul><li><code>Economy/PointsLedger.cs</code> records every point earned and spent per round, by source and category. It reconciles against the wallet at each round boundary, and anything unattributed shows up as a bug. <code>PointsDebug.Dump()</code> writes a CSV.</li><li><code>Economy/PointsPacingModel.cs</code> is a deterministic model player. It reads the real config assets, fights each round and buys down a shopping list. It answers "on which round does a typical player afford tier III?" in milliseconds, so prices are tuned against a table instead of by many playtests.</li></ul></li>
-<li><b>Run upgrades</b> (<code>Scripts/Shards/</code>): XP shards → level-up → pick 1 of 3 cards → <code>WeaponModifiers.SetRun</code>.</li>
+<li><b>Run upgrades</b> (<code>Scripts/Shards/</code>): XP shards → level-up → pick 1 of 3 cards → <code>WeaponModifiers.SetRun</code>. The offer itself is plain C#: <code>Shards/Build/OfferFlow</code> rolls cards with a <b>seeded</b> RNG (combat procs use a separate random source, so a lucky crit never changes the next offer). <code>BuildRules</code> handles re-roll tokens, Cast off (ban a card for the run) and Skip (take points instead), with per-player counts in <code>RunBuildState</code>.</li>
+<li><b>Pacts</b> (<code>Altars/PactRules</code>, per-player <code>PlayerPacts</code>): a pact changes the player's numbers for a few rounds. One example is less max health for more damage. Rather than each system checking for pacts, the player exposes multipliers, such as <code>PlayerHealth.SetMaxHealthScale</code> and <code>WeaponModifiers.WithPact</code>. Every writer goes through them, so effects stack in one place and caps apply once.</li>
 <li><b>Relics</b> (<code>Scripts/Relics/</code>): passive weapons with levels and twists, attached at runtime by <code>RelicSystems.Attach</code>.</li>
 <li><b>Random rewards</b> (<code>Scripts/Chest/</code>): <code>ChestRules.RollPrize</code> pre-rolls special prizes, then the gun. Every random draw goes through an injected <code>rng01</code> function, so tests can make the outcomes deterministic.</li>
 </ul>
@@ -347,6 +377,8 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <ul>
 <li><code>Core/Settings/GameSettings.cs</code> is a plain class serialized to JSON, stored through an <code>ISettingsStore</code>: PlayerPrefs at runtime, in-memory in tests. <code>UI/SettingsApplier.cs</code> applies changes live.</li>
 <li>Victory records (<code>Victory/VictoryRecordStore</code>) use <b>versioned JSON</b>, so old saves can be migrated.</li>
+<li><b>The Keeper's Logbook</b> (<code>Scripts/Logbook/</code>) is the game's first real save file: lifetime stats, challenges, unlocked cards, starting kits and charms, at <code>persistentDataPath/Logbook/profile_main.json</code>. It's written defensively, and the same habits apply to any save system:<ul><li><b>Atomic writes:</b> write <code>.tmp</code>, then replace the file and keep the old one as <code>.bak</code> (<code>LogbookFile</code>), so a crash mid-write never leaves a half file.</li><li><b>Corruption recovery:</b> a file that won't parse is moved aside as <code>.corrupt-&lt;utc&gt;</code> (newest 3 kept), then the backup is tried, then a fresh profile. <code>LogbookStore.Load</code> never throws.</li><li><b>Versioning both ways:</b> older files migrate through pure functions on the data object. A file from a <i>newer</i> build is copied once and loaded as far as this build understands.</li><li><b>Few writes:</b> a kill only bumps an in-memory tally (<code>RunTally</code>). Commits happen at round end, game over, victory, focus loss and quit, and they are idempotent deltas, so a commit that runs twice can't count twice.</li><li><b>Testable IO:</b> the store talks to an <code>ILogbookFile</code> interface, and tests use an in-memory file or a scratch folder, never the real profile.</li></ul></li>
+<li><b>Unlocks gate content, not odds:</b> <code>Logbook/UnlockRules</code> removes locked cards before the weighted roll. A fresh profile therefore gets exactly the same offers for a given seed as before the Logbook existed, and a test checks that.</li>
 <li>There is no save-game mid-run (by design: a run is a session).</li>
 </ul>
 </section>
@@ -364,7 +396,7 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 </section>
 <section class="g-sec" id="the-content-pipeline-the-map-is-generated-by-code">
 <h2><span class="num">14</span>The content pipeline: the map is generated by code</h2>
-<p>The scene isn't hand-built in the editor. <code>Scripts/Editor/GreyboxMapBuilder.cs</code> (+ ~35 partial files, about 8,500 lines) runs from <b>Game &gt; Build Greybox Map</b> and creates the whole town in code:</p>
+<p>The scene isn't hand-built in the editor. <code>Scripts/Editor/GreyboxMapBuilder.cs</code> (+ 43 partial files, about 10,300 lines) runs from <b>Game &gt; Build Greybox Map</b> and creates the whole town in code:</p>
 <ul>
 <li>walls, doors, windows, markers, machines and quest objects;</li>
 <li>wiring the serialized references between them;</li>
@@ -383,6 +415,12 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <li>It's reproducible: same seed, same town.</li>
 <li>Art can't silently break gameplay, because the validator fails the build.</li>
 </ul>
+<p>Some things the pipeline has grown since:</p>
+<ul>
+<li><b>Layouts as shared plain classes:</b> <code>World/UndercroftLayout</code>, <code>FlankLayout</code>, <code>LighthouseCliffLayout</code> and <code>Starlane/StarlaneLayout</code> hold the numbers for a place. The builder, the art kit, runtime code and tests all read the same class, so they can't drift apart.</li>
+<li><b>Areas that aren't boxes:</b> the reshaped Cannery and Sea Wall flanks are convex polygons. <code>World/AreaOutline</code> answers "which area is this point in?" with a point-in-polygon test plus a height check, for spawn rules, ambience and fog.</li>
+<li><b>Recipe engines for hero art:</b> <code>Editor/Kit/KitHero</code> builds landmark buildings from recipes, and <code>KitFrontage</code> builds a wall of house fronts from a per-area profile. Areas that are already finished are pinned by a hash of their mesh chunks, so new art in one area can't change another.</li>
+</ul>
 <p>Audio is generated too: <code>Tools/sfx_gen.py</code> and <code>Tools/music_gen.py</code> synthesise every sound and the music stems. They are checked against manifests, and size budgets apply.</p>
 </section>
 <section class="g-sec" id="testing-tooling-and-debugging">
@@ -391,7 +429,10 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <li><b>EditMode tests</b> (<code>Assets/_Project/Tests/EditMode/</code>) use NUnit through the Unity Test Framework, run inside the Editor. They mostly test the plain rule classes, plus asset and prefab checks (e.g. "no Danger Red on enemy colours", "hit-zone colliders unchanged", "the enemy shader has 4 passes").</li>
 <li><b>Unity CLI</b> (<code>~/.unity/bin/unity</code>): recompile, run tests, invoke editor menus, evaluate C# in the running game, and capture screenshots from the terminal. This is how the AI agents drive the Editor (see CLAUDE.md).</li>
 <li><b>Stop hook</b> (<code>.claude/hooks/unity-check.sh</code>): after any C# change, recompiles and runs the tests before the agent may finish.</li>
-<li><b>Debug commands:</b> every system has a <code>*Debug</code> static class compiled only in editor and dev builds (<code>#if UNITY_EDITOR || DEBUG</code>), e.g. <code>Game.Endgame.KeeperDebug.SetPhase(2)</code>, callable through script eval. There is also an F1 dev panel in dev builds.</li>
+<li><b>Debug commands:</b> every system has a <code>*Debug</code> static class compiled only in editor and dev builds (<code>#if UNITY_EDITOR || DEBUG</code>), e.g. <code>Game.Endgame.KeeperDebug.SetPhase(2)</code>, callable through script eval. </li>
+<li><b>Dev panel</b> (<code>UI/DevPanel/</code>, F1 in editor and dev builds): about 110 buttons over those debug helpers, in tabs. The actions are a data catalog (<code>DevActionCatalog</code>), so the panel is a few hundred lines of UI over existing code, and agents can press the same buttons by id through <code>DevPanelDebug.Press(id)</code>.</li>
+<li><b>Capture rig</b> (<code>Editor/Kit/EnemyCapture</code>, <code>Enemies/Capture/EnemyCaptureDebug</code>): for the enemy art overhaul, it renders fixed shots (studio, first-person, crowd, silhouette, motion) with the sky, wind, seeds and clock pinned. Before and after sheets are then directly comparable, and two runs can be diffed for determinism.</li>
+<li><b>Pacing models</b> (<code>PointsPacingModel</code>, <code>RelicPacingModel</code>, <code>BuildPowerModel</code>, <code>ElitePacingModel</code>): deterministic model players that read the real config assets, used to check a balance change against a whole run before anyone plays it.</li>
 <li><b>Builds:</b> <code>Scripts/Editor/PlaytestBuilder.cs</code> makes the Windows x64 playtest zip with HOW_TO_PLAY.txt.</li>
 </ul>
 </section>
@@ -432,6 +473,11 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <tr><td>Telegraph</td><td>A readable warning before an enemy attack.</td></tr>
 <tr><td>Domain reload</td><td>Unity recompiling and reloading the C# runtime; when skipped on Play, static fields survive.</td></tr>
 <tr><td>ScriptableObject</td><td>A data asset class; used here for all tuning and config.</td></tr>
+<tr><td>Inverse kinematics (IK)</td><td>Solving joint angles from where the end of a limb must be, e.g. finding the elbow from the shoulder and hand.</td></tr>
+<tr><td>Fight-owned spawn</td><td>An extra enemy that shares the alive cap but doesn't count toward finishing the round.</td></tr>
+<tr><td>Reaction budget</td><td>The capped queue that spreads chain-reaction hits over frames.</td></tr>
+<tr><td>Atomic write</td><td>Write to a temp file, then swap it in, so a crash never leaves a half-written save.</td></tr>
+<tr><td>Affix</td><td>A modifier on an elite enemy (Armoured, Swift, Bloated, Glowing).</td></tr>
 </tbody></table></div>
 </section>
     <footer class="foot">
