@@ -192,7 +192,8 @@ pre.code code { background: none; color: inherit; padding: 0; font-size: inherit
 <div class="tbl"><table><thead><tr><th>Assembly</th><th>Folder</th><th>Contents</th></tr></thead><tbody>
 <tr><td><code>Game.Runtime</code></td><td><code>Scripts/</code> (minus Editor)</td><td>Everything that ships in the game. References Input System, AI Navigation (NavMesh), URP.</td></tr>
 <tr><td><code>Game.Editor</code></td><td><code>Scripts/Editor/</code></td><td>Editor-only tooling: the map builder, procedural art kit, playtest builder, asset setup. Never in a build.</td></tr>
-<tr><td><code>Game.Tests.EditMode</code></td><td><code>Assets/_Project/Tests/EditMode/</code></td><td>NUnit tests (~170 files, ~1,700 test cases), run inside the Editor.</td></tr>
+<tr><td><code>Game.Tests.EditMode</code></td><td><code>Assets/_Project/Tests/EditMode/</code></td><td>Fast NUnit tests (~145 files, ~2,700 test cases), run inside the Editor after every C# change.</td></tr>
+<tr><td><code>Game.Tests.Scene</code></td><td><code>Assets/_Project/Tests/EditModeScene/</code></td><td>Slower tests that load the built scene (~30 files), run once before each commit.</td></tr>
 </tbody></table></div>
 <p><code>.asmdef</code> files define these. Splitting assemblies means a change only recompiles its own assembly and the ones that depend on it, and it stops runtime code from calling editor APIs (which would fail the build).</p>
 <h3 id="folders-by-feature-namespaces-by-feature">Folders by feature, namespaces by feature</h3>
