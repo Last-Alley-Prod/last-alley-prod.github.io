@@ -223,9 +223,9 @@ details[open] summary { margin-bottom: 8px; }
     <div class="facts">
       <span>Engine <b>Unity 6 · URP</b></span>
       <span>Now <b>Milestone 6 · visual polish</b></span>
-      <span>Version <b>0.2.7-alpha</b></span>
-      <span>Tests <b>2,783 passing</b></span>
-      <span>Last entry <b>6 Dec 2026</b></span>
+      <span>Version <b>0.2.9-alpha</b></span>
+      <span>Tests <b>3,100 passing</b></span>
+      <span>Last entry <b>8 Dec 2026</b></span>
     </div>
     <a class="guide-card" href="systems-guide/index.html"><span class="eyebrow">Under the hood · updated 28 Nov</span><b>The technical systems guide</b><span class="d">How the code works, for engineers new to game dev: the frame loop, the damage pipeline, enemy AI, rendering and the map built by code.</span><span class="arr" aria-hidden="true">→</span></a>
   </div>
@@ -313,18 +313,23 @@ details[open] summary { margin-bottom: 8px; }
       <div class="ms-num">M6</div>
       <div class="ms-body">
         <h3>Visual polish</h3>
-        <p>An overhaul of how the enemies look: wet, corrupted townsfolk instead of jointed action figures, still built in code and flat-shaded. One proof of concept on the Dockhand comes first, and nothing else is redone until it's approved. Gameplay stays frozen.</p>
-        <div class="tidebar" aria-label="0 of 8 slices done"><i style="width:0%"></i></div>
+        <p>An overhaul of how the enemies look: wet, corrupted townsfolk instead of jointed action figures, still built in code and flat-shaded. The Dockhand came first as a proof of concept, then every other enemy and the Keeper. An environment pass followed the same way, starting with Chapel Row, and the performance check comes last. Gameplay stays frozen.</p>
+        <div class="tidebar" aria-label="9 of 11 slices done"><i style="width:81.8%"></i></div>
         <ol class="slices">
-          <li class="next"><span class="dot"></span><span>6.0 · Audit</span><span class="mono hash">next</span></li>
-          <li><span class="dot"></span><span>6.1 · Capture rig + baseline</span><span class="mono hash"></span></li>
-          <li><span class="dot"></span><span>6.2 · Dockhand proof of concept + review</span><span class="mono hash"></span></li>
-          <li><span class="dot"></span><span>6.3 · Written visual standard</span><span class="mono hash"></span></li>
-          <li><span class="dot"></span><span>6.4-6.6 · Walkers, specials, the Keeper</span><span class="mono hash"></span></li>
-          <li><span class="dot"></span><span>6.7 · Performance + Release check</span><span class="mono hash"></span></li>
+          <li class="done"><span class="dot"></span><span>6.0 · Audit</span><span class="mono hash">886ebde</span></li>
+          <li class="done"><span class="dot"></span><span>6.1 · Capture rig + baseline</span><span class="mono hash">44f1093</span></li>
+          <li class="done"><span class="dot"></span><span>6.2 · Dockhand proof of concept + review</span><span class="mono hash">f27ac51</span></li>
+          <li class="done"><span class="dot"></span><span>6.3 · Written visual standard</span><span class="mono hash">2f187e8</span></li>
+          <li class="done"><span class="dot"></span><span>6.4 · Netter, Floater, Tidecrawler</span><span class="mono hash">4c4ec54</span></li>
+          <li class="done"><span class="dot"></span><span>6.5 · Tidecaller, Bellringer, hounds, elites</span><span class="mono hash">30b78c1</span></li>
+          <li class="done"><span class="dot"></span><span>6.6 · The Keeper</span><span class="mono hash">f7942a9</span></li>
+          <li class="done"><span class="dot"></span><span>6.8 · Environment audit</span><span class="mono hash">20106b8</span></li>
+          <li class="done"><span class="dot"></span><span>6.9 · Chapel Row proof of concept</span><span class="mono hash">db453d3</span></li>
+          <li class="next"><span class="dot"></span><span>6.10 · Environment standard + rollout</span><span class="mono hash">next</span></li>
+          <li><span class="dot"></span><span>6.7 · Performance + Release check (last)</span><span class="mono hash"></span></li>
         </ol>
       </div>
-      <span class="pill now">Up next</span>
+      <span class="pill now">In progress</span>
     </div>
     <div class="ms">
       <div class="ms-num">M7</div>
@@ -404,17 +409,17 @@ details[open] summary { margin-bottom: 8px; }
   </div>
 </section>
 
-<!-- ======================= GIT STATS (as of 84da356) ======================= -->
+<!-- ======================= GIT STATS (as of db453d3) ======================= -->
 <section id="stats">
   <div class="sec-head">
-    <p class="eyebrow">From the git history · as of 84da356</p>
+    <p class="eyebrow">From the git history · as of db453d3</p>
     <h2>By the numbers</h2>
   </div>
   <div class="kpis">
-    <div class="kpi"><b>243</b><span>commits over 16 days</span></div>
-    <div class="kpi"><b>221,922</b><span>lines of game C# in 891 files</span></div>
-    <div class="kpi"><b>2,783</b><span>tests in 55,217 lines of test code</span></div>
-    <div class="kpi"><b>296,810</b><span>words of design docs in 36 files</span></div>
+    <div class="kpi"><b>267</b><span>commits over 18 days</span></div>
+    <div class="kpi"><b>245,753</b><span>lines of game C# in 950 files</span></div>
+    <div class="kpi"><b>3,100</b><span>tests in 64,117 lines of test code</span></div>
+    <div class="kpi"><b>406,657</b><span>words of design docs in 41 files</span></div>
     <div class="kpi"><b>444</b><span>sounds and music files, all generated by code</span></div>
     <div class="kpi"><b>5 of 10</b><span>milestones done</span></div>
   </div>
@@ -623,6 +628,28 @@ details[open] summary { margin-bottom: 8px; }
       <div class="row"><span class="lab"><span class="mono">b7d1fb7</span>New agents</span><div class="track"><i class="c-docs" style="width:1.5%" title="Docs &amp; agents: 116"></i></div><span class="val">116</span></div>
       <div class="row"><span class="lab"><span class="mono">7846b2d</span>M5 closed, M6-M10</span><div class="track"><i class="c-docs" style="width:4.2%" title="Docs &amp; agents: 336"></i></div><span class="val">336</span></div>
       <div class="row"><span class="lab"><span class="mono">a15366c</span>Art director</span><div class="track"><i class="c-docs" style="width:0.7%" title="Docs &amp; agents: 54"></i></div><span class="val">54</span></div>
+      <div class="row"><span class="lab"><span class="mono">886ebde</span>Enemy audit</span><div class="track"><i class="c-docs" style="width:5.8%" title="Docs &amp; agents: 462"></i></div><span class="val">462</span></div>
+      <div class="row"><span class="lab"><span class="mono">10621b7</span>Audit choices</span><div class="track"><i class="c-docs" style="width:0.4%" title="Docs &amp; agents: 29"></i></div><span class="val">29</span></div>
+      <div class="row"><span class="lab"><span class="mono">d9dcfa4</span>Dockhand brief</span><div class="track"><i class="c-docs" style="width:1.8%" title="Docs &amp; agents: 140"></i></div><span class="val">140</span></div>
+      <div class="row"><span class="lab"><span class="mono">44f1093</span>Capture rig</span><div class="track"><i class="c-code" style="width:26.5%" title="Game code: 2,116"></i><i class="c-test" style="width:1.9%" title="Tests: 150"></i><i class="c-docs" style="width:1.7%" title="Docs &amp; agents: 137"></i></div><span class="val">2,403</span></div>
+      <div class="row"><span class="lab"><span class="mono">98cf373</span>Dockhand PoC</span><div class="track"><i class="c-code" style="width:29.4%" title="Game code: 2,349"></i><i class="c-test" style="width:8.3%" title="Tests: 662"></i><i class="c-docs" style="width:12.5%" title="Docs &amp; agents: 999"></i></div><span class="val">4,010</span></div>
+      <div class="row"><span class="lab"><span class="mono">102fd85</span>Dockhand refine</span><div class="track"><i class="c-code" style="width:17.8%" title="Game code: 1,420"></i><i class="c-test" style="width:8.3%" title="Tests: 665"></i><i class="c-docs" style="width:7.6%" title="Docs &amp; agents: 611"></i></div><span class="val">2,696</span></div>
+      <div class="row"><span class="lab"><span class="mono">a687206</span>Model room</span><div class="track"><i class="c-code" style="width:37.9%" title="Game code: 3,035"></i><i class="c-test" style="width:3.5%" title="Tests: 283"></i><i class="c-docs" style="width:0.7%" title="Docs &amp; agents: 55"></i></div><span class="val">3,373</span></div>
+      <div class="row"><span class="lab"><span class="mono">abbbe3d</span>Dockhand motion</span><div class="track"><i class="c-code" style="width:34.9%" title="Game code: 2,795"></i><i class="c-test" style="width:10.8%" title="Tests: 861"></i><i class="c-docs" style="width:7.3%" title="Docs &amp; agents: 586"></i></div><span class="val">4,242</span></div>
+      <div class="row"><span class="lab"><span class="mono">f27ac51</span>Gate fixes</span><div class="track"><i class="c-code" style="width:0.4%" title="Game code: 30"></i><i class="c-test" style="width:1.3%" title="Tests: 107"></i><i class="c-docs" style="width:0.5%" title="Docs &amp; agents: 37"></i></div><span class="val">174</span></div>
+      <div class="row"><span class="lab"><span class="mono">2f187e8</span>Visual standard</span><div class="track"><i class="c-code" style="width:0%" title="Game code: 2"></i><i class="c-test" style="width:0%" title="Tests: 1"></i><i class="c-docs" style="width:8.1%" title="Docs &amp; agents: 650"></i></div><span class="val">653</span></div>
+      <div class="row"><span class="lab"><span class="mono">3f70b7a</span>Netter &amp; Floater</span><div class="track"><i class="c-code" style="width:34.8%" title="Game code: 2,785"></i><i class="c-test" style="width:16.7%" title="Tests: 1,336"></i><i class="c-docs" style="width:11%" title="Docs &amp; agents: 882"></i></div><span class="val">5,003</span></div>
+      <div class="row"><span class="lab"><span class="mono">e877390</span>Playtest notes</span><div class="track"><i class="c-docs" style="width:0.1%" title="Docs &amp; agents: 6"></i></div><span class="val">6</span></div>
+      <div class="row"><span class="lab"><span class="mono">4c4ec54</span>Tidecrawler</span><div class="track"><i class="c-code" style="width:19.9%" title="Game code: 1,595"></i><i class="c-test" style="width:8.7%" title="Tests: 695"></i><i class="c-docs" style="width:2.9%" title="Docs &amp; agents: 230"></i></div><span class="val">2,520</span></div>
+      <div class="row"><span class="lab"><span class="mono">b4c2de8</span>Tunnel test fix</span><div class="track"><i class="c-code" style="width:0%" title="Game code: 3"></i><i class="c-test" style="width:0.1%" title="Tests: 5"></i><i class="c-docs" style="width:0.1%" title="Docs &amp; agents: 6"></i></div><span class="val">14</span></div>
+      <div class="row"><span class="lab"><span class="mono">42fce23</span>Tidecaller</span><div class="track"><i class="c-code" style="width:8.5%" title="Game code: 677"></i><i class="c-test" style="width:4.8%" title="Tests: 387"></i><i class="c-docs" style="width:4.9%" title="Docs &amp; agents: 394"></i></div><span class="val">1,458</span></div>
+      <div class="row"><span class="lab"><span class="mono">78018e4</span>Bellringer</span><div class="track"><i class="c-code" style="width:12.1%" title="Game code: 967"></i><i class="c-test" style="width:7%" title="Tests: 563"></i><i class="c-docs" style="width:1.9%" title="Docs &amp; agents: 149"></i></div><span class="val">1,679</span></div>
+      <div class="row"><span class="lab"><span class="mono">150b311</span>Brine Hound</span><div class="track"><i class="c-code" style="width:18.7%" title="Game code: 1,494"></i><i class="c-test" style="width:10.1%" title="Tests: 811"></i><i class="c-docs" style="width:2.7%" title="Docs &amp; agents: 217"></i></div><span class="val">2,522</span></div>
+      <div class="row"><span class="lab"><span class="mono">9e4de38</span>Elite crowns</span><div class="track"><i class="c-code" style="width:13.6%" title="Game code: 1,090"></i><i class="c-test" style="width:9%" title="Tests: 724"></i><i class="c-docs" style="width:2.5%" title="Docs &amp; agents: 199"></i></div><span class="val">2,013</span></div>
+      <div class="row"><span class="lab"><span class="mono">30b78c1</span>6.5 approved</span><div class="track"><i class="c-docs" style="width:0.1%" title="Docs &amp; agents: 10"></i></div><span class="val">10</span></div>
+      <div class="row"><span class="lab"><span class="mono">f7942a9</span>The Keeper</span><div class="track"><i class="c-code" style="width:28.5%" title="Game code: 2,281"></i><i class="c-test" style="width:11.2%" title="Tests: 892"></i><i class="c-docs" style="width:10.7%" title="Docs &amp; agents: 859"></i></div><span class="val">4,032</span></div>
+      <div class="row"><span class="lab"><span class="mono">20106b8</span>Environment audit</span><div class="track"><i class="c-code" style="width:20.1%" title="Game code: 1,605"></i><i class="c-test" style="width:2.9%" title="Tests: 234"></i><i class="c-docs" style="width:6.7%" title="Docs &amp; agents: 538"></i></div><span class="val">2,377</span></div>
+      <div class="row"><span class="lab"><span class="mono">db453d3</span>Chapel Row</span><div class="track"><i class="c-code" style="width:35.1%" title="Game code: 2,806"></i><i class="c-test" style="width:11.8%" title="Tests: 946"></i><i class="c-docs" style="width:5.1%" title="Docs &amp; agents: 412"></i></div><span class="val">4,164</span></div>
     </div>
     <div class="axis"><span></span><div><span>0</span><span>2,000</span><span>4,000</span><span>6,000</span><span>8,000</span></div><span></span></div>
     <p class="note">Lines added, oldest commit first. Version bumps that changed only project settings are left out. The workflow speedup's test lines are mostly existing tests moved into a new group. Game code is C# only. Left out: the Python sound and music generators (5,452 lines), their generated hash manifests, the Mac haptics plugin's native source (655 lines) and the UI layout and style files (2,201 lines of UXML and USS). Unity's own files are left out too: scenes, prefabs, materials and other assets add about 5 million more lines across all commits, most of them the generated map scene, which is rewritten each time the map is rebuilt. The town blockout and every slice since rebuilt a much bigger scene.</p>
@@ -631,163 +658,173 @@ details[open] summary { margin-bottom: 8px; }
   <div class="two">
     <div class="figure">
       <h3>Game code by system</h3>
-      <div class="rows" role="img" aria-label="Lines of C# by system. The map builder and art kit is by far the largest at 71,517 lines, then the HUD, menus and dev panel at 16,855, feel, effects, audio and rumble at 15,387 and the Starbow at 14,436.">
-        <div class="row"><span class="lab">Map builder &amp; art kit</span><div class="track"><i class="c-test" style="width:100%" title="Editor: 71,517"></i></div><span class="val">71,517</span></div>
-        <div class="row"><span class="lab">HUD, menus &amp; dev panel</span><div class="track"><i class="c-test" style="width:23.6%" title="UI: 16,855"></i></div><span class="val">16,855</span></div>
-        <div class="row"><span class="lab">Feel, FX, audio &amp; rumble</span><div class="track"><i class="c-test" style="width:21.5%" title="Feel: 15,387"></i></div><span class="val">15,387</span></div>
-        <div class="row"><span class="lab">Starbow &amp; quests</span><div class="track"><i class="c-test" style="width:20.2%" title="Starbow: 14,436"></i></div><span class="val">14,436</span></div>
-        <div class="row"><span class="lab">Relics</span><div class="track"><i class="c-test" style="width:18.4%" title="Relics: 13,194"></i></div><span class="val">13,194</span></div>
-        <div class="row"><span class="lab">Star shards &amp; build families</span><div class="track"><i class="c-test" style="width:16.2%" title="Shards: 11,580"></i></div><span class="val">11,580</span></div>
-        <div class="row"><span class="lab">The Drowned</span><div class="track"><i class="c-test" style="width:14.2%" title="Enemies: 10,144"></i></div><span class="val">10,144</span></div>
-        <div class="row"><span class="lab">Lighthouse, sky, sea &amp; wind</span><div class="track"><i class="c-test" style="width:11%" title="World: 7,834"></i></div><span class="val">7,834</span></div>
-        <div class="row"><span class="lab">Weapons &amp; reloads</span><div class="track"><i class="c-test" style="width:7.4%" title="Weapons: 5,319"></i></div><span class="val">5,319</span></div>
-        <div class="row"><span class="lab">The Keeper</span><div class="track"><i class="c-test" style="width:7.1%" title="Keeper: 5,092"></i></div><span class="val">5,092</span></div>
-        <div class="row"><span class="lab">The Keeper's Logbook</span><div class="track"><i class="c-test" style="width:7%" title="Logbook: 5,031"></i></div><span class="val">5,031</span></div>
-        <div class="row"><span class="lab">Drowned Altars</span><div class="track"><i class="c-test" style="width:6.9%" title="Altars: 4,915"></i></div><span class="val">4,915</span></div>
-        <div class="row"><span class="lab">Main quest</span><div class="track"><i class="c-test" style="width:6.2%" title="MainQuest: 4,422"></i></div><span class="val">4,422</span></div>
-        <div class="row"><span class="lab">Elites</span><div class="track"><i class="c-test" style="width:5.4%" title="Elites: 3,893"></i></div><span class="val">3,893</span></div>
-        <div class="row"><span class="lab">Powder flasks</span><div class="track"><i class="c-test" style="width:5.1%" title="Grenades: 3,628"></i></div><span class="val">3,628</span></div>
-        <div class="row"><span class="lab">Star Anvil</span><div class="track"><i class="c-test" style="width:4.8%" title="Anvil: 3,439"></i></div><span class="val">3,439</span></div>
-        <div class="row"><span class="lab">Rounds &amp; hounds</span><div class="track"><i class="c-test" style="width:4.6%" title="Waves: 3,270"></i></div><span class="val">3,270</span></div>
-        <div class="row"><span class="lab">Wreck crates</span><div class="track"><i class="c-test" style="width:3.8%" title="Wrecks: 2,688"></i></div><span class="val">2,688</span></div>
-        <div class="row"><span class="lab">Bell lure</span><div class="track"><i class="c-test" style="width:3.6%" title="Lure: 2,562"></i></div><span class="val">2,562</span></div>
-        <div class="row"><span class="lab">Core &amp; settings</span><div class="track"><i class="c-test" style="width:3.5%" title="Core: 2,518"></i></div><span class="val">2,518</span></div>
-        <div class="row"><span class="lab">Player &amp; knife</span><div class="track"><i class="c-test" style="width:3.2%" title="Player: 2,281"></i></div><span class="val">2,281</span></div>
-        <div class="row"><span class="lab">Driftwood Shield</span><div class="track"><i class="c-test" style="width:2.8%" title="Shield: 2,028"></i></div><span class="val">2,028</span></div>
-        <div class="row"><span class="lab">Lantern of the Deep</span><div class="track"><i class="c-test" style="width:2.5%" title="Lantern: 1,793"></i></div><span class="val">1,793</span></div>
-        <div class="row"><span class="lab">Castaway Chest</span><div class="track"><i class="c-test" style="width:2.3%" title="Chest: 1,614"></i></div><span class="val">1,614</span></div>
-        <div class="row"><span class="lab">Doors &amp; buys</span><div class="track"><i class="c-test" style="width:2.2%" title="Interaction: 1,572"></i></div><span class="val">1,572</span></div>
-        <div class="row"><span class="lab">Starlane</span><div class="track"><i class="c-test" style="width:1.8%" title="Starlane: 1,288"></i></div><span class="val">1,288</span></div>
-        <div class="row"><span class="lab">Points &amp; ledger</span><div class="track"><i class="c-test" style="width:1.8%" title="Economy: 1,281"></i></div><span class="val">1,281</span></div>
-        <div class="row"><span class="lab">Power-ups</span><div class="track"><i class="c-test" style="width:1.3%" title="PowerUps: 915"></i></div><span class="val">915</span></div>
-        <div class="row"><span class="lab">Perks</span><div class="track"><i class="c-test" style="width:1%" title="Perks: 716"></i></div><span class="val">716</span></div>
-        <div class="row"><span class="lab">Victory</span><div class="track"><i class="c-test" style="width:1%" title="Victory: 710"></i></div><span class="val">710</span></div>
+      <div class="rows" role="img" aria-label="Lines of C# by system. The map builder and art kit is by far the largest at 82,327 lines, then the Drowned at 21,402, the HUD, menus and dev panel at 16,855 and feel, effects, audio and rumble at 15,387.">
+        <div class="row"><span class="lab">Map builder &amp; art kit</span><div class="track"><i class="c-test" style="width:100%" title="Editor: 82,327"></i></div><span class="val">82,327</span></div>
+        <div class="row"><span class="lab">The Drowned</span><div class="track"><i class="c-test" style="width:26%" title="Enemies: 21,402"></i></div><span class="val">21,402</span></div>
+        <div class="row"><span class="lab">HUD, menus &amp; dev panel</span><div class="track"><i class="c-test" style="width:20.5%" title="UI: 16,855"></i></div><span class="val">16,855</span></div>
+        <div class="row"><span class="lab">Feel, FX, audio &amp; rumble</span><div class="track"><i class="c-test" style="width:18.7%" title="Feel: 15,387"></i></div><span class="val">15,387</span></div>
+        <div class="row"><span class="lab">Starbow &amp; quests</span><div class="track"><i class="c-test" style="width:17.5%" title="Starbow: 14,436"></i></div><span class="val">14,436</span></div>
+        <div class="row"><span class="lab">Relics</span><div class="track"><i class="c-test" style="width:16%" title="Relics: 13,194"></i></div><span class="val">13,194</span></div>
+        <div class="row"><span class="lab">Star shards &amp; build families</span><div class="track"><i class="c-test" style="width:14.1%" title="Shards: 11,580"></i></div><span class="val">11,580</span></div>
+        <div class="row"><span class="lab">Lighthouse, sky, sea &amp; wind</span><div class="track"><i class="c-test" style="width:9.6%" title="World: 7,869"></i></div><span class="val">7,869</span></div>
+        <div class="row"><span class="lab">The Keeper</span><div class="track"><i class="c-test" style="width:7.2%" title="Keeper: 5,896"></i></div><span class="val">5,896</span></div>
+        <div class="row"><span class="lab">Weapons &amp; reloads</span><div class="track"><i class="c-test" style="width:6.5%" title="Weapons: 5,319"></i></div><span class="val">5,319</span></div>
+        <div class="row"><span class="lab">The Keeper's Logbook</span><div class="track"><i class="c-test" style="width:6.1%" title="Logbook: 5,031"></i></div><span class="val">5,031</span></div>
+        <div class="row"><span class="lab">Drowned Altars</span><div class="track"><i class="c-test" style="width:6%" title="Altars: 4,915"></i></div><span class="val">4,915</span></div>
+        <div class="row"><span class="lab">Elites</span><div class="track"><i class="c-test" style="width:5.8%" title="Elites: 4,761"></i></div><span class="val">4,761</span></div>
+        <div class="row"><span class="lab">Main quest</span><div class="track"><i class="c-test" style="width:5.4%" title="MainQuest: 4,424"></i></div><span class="val">4,424</span></div>
+        <div class="row"><span class="lab">Powder flasks</span><div class="track"><i class="c-test" style="width:4.4%" title="Grenades: 3,628"></i></div><span class="val">3,628</span></div>
+        <div class="row"><span class="lab">Star Anvil</span><div class="track"><i class="c-test" style="width:4.2%" title="Anvil: 3,465"></i></div><span class="val">3,465</span></div>
+        <div class="row"><span class="lab">Rounds &amp; hounds</span><div class="track"><i class="c-test" style="width:4%" title="Waves: 3,293"></i></div><span class="val">3,293</span></div>
+        <div class="row"><span class="lab">Wreck crates</span><div class="track"><i class="c-test" style="width:3.3%" title="Wrecks: 2,688"></i></div><span class="val">2,688</span></div>
+        <div class="row"><span class="lab">Bell lure</span><div class="track"><i class="c-test" style="width:3.1%" title="Lure: 2,562"></i></div><span class="val">2,562</span></div>
+        <div class="row"><span class="lab">Core &amp; settings</span><div class="track"><i class="c-test" style="width:3.1%" title="Core: 2,518"></i></div><span class="val">2,518</span></div>
+        <div class="row"><span class="lab">Player &amp; knife</span><div class="track"><i class="c-test" style="width:2.8%" title="Player: 2,281"></i></div><span class="val">2,281</span></div>
+        <div class="row"><span class="lab">Driftwood Shield</span><div class="track"><i class="c-test" style="width:2.5%" title="Shield: 2,033"></i></div><span class="val">2,033</span></div>
+        <div class="row"><span class="lab">Lantern of the Deep</span><div class="track"><i class="c-test" style="width:2.2%" title="Lantern: 1,793"></i></div><span class="val">1,793</span></div>
+        <div class="row"><span class="lab">Castaway Chest</span><div class="track"><i class="c-test" style="width:2%" title="Chest: 1,614"></i></div><span class="val">1,614</span></div>
+        <div class="row"><span class="lab">Doors &amp; buys</span><div class="track"><i class="c-test" style="width:1.9%" title="Interaction: 1,572"></i></div><span class="val">1,572</span></div>
+        <div class="row"><span class="lab">Starlane</span><div class="track"><i class="c-test" style="width:1.6%" title="Starlane: 1,288"></i></div><span class="val">1,288</span></div>
+        <div class="row"><span class="lab">Points &amp; ledger</span><div class="track"><i class="c-test" style="width:1.6%" title="Economy: 1,281"></i></div><span class="val">1,281</span></div>
+        <div class="row"><span class="lab">Power-ups</span><div class="track"><i class="c-test" style="width:1.1%" title="PowerUps: 915"></i></div><span class="val">915</span></div>
+        <div class="row"><span class="lab">Perks</span><div class="track"><i class="c-test" style="width:0.9%" title="Perks: 716"></i></div><span class="val">716</span></div>
+        <div class="row"><span class="lab">Victory</span><div class="track"><i class="c-test" style="width:0.9%" title="Victory: 710"></i></div><span class="val">710</span></div>
       </div>
     </div>
     <div class="figure">
       <h3>Tests passing</h3>
-      <div class="rows" role="img" aria-label="Tests passing grew from 25 to 245 by the end of Milestone 2, 365 at the end of Milestone 3, 570 at the end of Milestone 4, 667 after the UI pass, 1,090 after the Milestone 5 art pass, 1,455 with the relics and new weapons 1,847 after the second art pass, the cliff and the points sink, 2,006 after the Undercroft, the Starlane and the hero art, 2,567 after the run rewards, 2,767 after the enemy heads, the area art and the arms, and 2,783 when Milestone 5 closed.">
-        <div class="row"><span class="lab">Controller</span><div class="track"><i class="c-code" style="width:0.9%" title="25 tests"></i></div><span class="val">25</span></div>
-        <div class="row"><span class="lab">Milestone 1</span><div class="track"><i class="c-code" style="width:1.7%" title="47 tests"></i></div><span class="val">47</span></div>
-        <div class="row"><span class="lab">Power-ups</span><div class="track"><i class="c-code" style="width:3.6%" title="100 tests"></i></div><span class="val">100</span></div>
-        <div class="row"><span class="lab">Perks</span><div class="track"><i class="c-code" style="width:5.6%" title="155 tests"></i></div><span class="val">155</span></div>
-        <div class="row"><span class="lab">Chest</span><div class="track"><i class="c-code" style="width:6.3%" title="174 tests"></i></div><span class="val">174</span></div>
-        <div class="row"><span class="lab">Star Anvil</span><div class="track"><i class="c-code" style="width:6.9%" title="193 tests"></i></div><span class="val">193</span></div>
-        <div class="row"><span class="lab">Star shards</span><div class="track"><i class="c-code" style="width:7.9%" title="221 tests"></i></div><span class="val">221</span></div>
-        <div class="row"><span class="lab">Game feel</span><div class="track"><i class="c-code" style="width:8.8%" title="245 tests"></i></div><span class="val">245</span></div>
-        <div class="row"><span class="lab">M3 · hounds</span><div class="track"><i class="c-code" style="width:12.1%" title="338 tests"></i></div><span class="val">338</span></div>
-        <div class="row"><span class="lab">M3 · shield</span><div class="track"><i class="c-code" style="width:13.1%" title="365 tests"></i></div><span class="val">365</span></div>
-        <div class="row"><span class="lab">Polish</span><div class="track"><i class="c-code" style="width:15.7%" title="437 tests"></i></div><span class="val">437</span></div>
-        <div class="row"><span class="lab">M4 · Starbow</span><div class="track"><i class="c-code" style="width:16.6%" title="461 tests"></i></div><span class="val">461</span></div>
-        <div class="row"><span class="lab">M4 · unlock</span><div class="track"><i class="c-code" style="width:17.1%" title="475 tests"></i></div><span class="val">475</span></div>
-        <div class="row"><span class="lab">Chest beacon</span><div class="track"><i class="c-code" style="width:17.6%" title="490 tests"></i></div><span class="val">490</span></div>
-        <div class="row"><span class="lab">M4 · Lanternflame</span><div class="track"><i class="c-code" style="width:18.6%" title="518 tests"></i></div><span class="val">518</span></div>
-        <div class="row"><span class="lab">M4 · Saltglass</span><div class="track"><i class="c-code" style="width:19.3%" title="537 tests"></i></div><span class="val">537</span></div>
-        <div class="row"><span class="lab">M4 · Riptide</span><div class="track"><i class="c-code" style="width:20%" title="556 tests"></i></div><span class="val">556</span></div>
-        <div class="row"><span class="lab">M4 · Abyss</span><div class="track"><i class="c-code" style="width:20.5%" title="570 tests"></i></div><span class="val">570</span></div>
-        <div class="row"><span class="lab">UI · menus</span><div class="track"><i class="c-code" style="width:21.7%" title="605 tests"></i></div><span class="val">605</span></div>
-        <div class="row"><span class="lab">UI · HUD</span><div class="track"><i class="c-code" style="width:22.7%" title="633 tests"></i></div><span class="val">633</span></div>
-        <div class="row"><span class="lab">UI · cards</span><div class="track"><i class="c-code" style="width:23.5%" title="654 tests"></i></div><span class="val">654</span></div>
-        <div class="row"><span class="lab">Playtest build</span><div class="track"><i class="c-code" style="width:24%" title="667 tests"></i></div><span class="val">667</span></div>
-        <div class="row"><span class="lab">M5 · Bellringer</span><div class="track"><i class="c-code" style="width:25.2%" title="701 tests"></i></div><span class="val">701</span></div>
-        <div class="row"><span class="lab">M5 · lens &amp; logs</span><div class="track"><i class="c-code" style="width:26.1%" title="726 tests"></i></div><span class="val">726</span></div>
-        <div class="row"><span class="lab">M5 · midnight</span><div class="track"><i class="c-code" style="width:27.1%" title="755 tests"></i></div><span class="val">755</span></div>
-        <div class="row"><span class="lab">M5 · Keeper P1</span><div class="track"><i class="c-code" style="width:28.7%" title="800 tests"></i></div><span class="val">800</span></div>
-        <div class="row"><span class="lab">M5 · Keeper P2–3</span><div class="track"><i class="c-code" style="width:29.9%" title="832 tests"></i></div><span class="val">832</span></div>
-        <div class="row"><span class="lab">M5 · victory</span><div class="track"><i class="c-code" style="width:30.5%" title="848 tests"></i></div><span class="val">848</span></div>
-        <div class="row"><span class="lab">Art · lighting</span><div class="track"><i class="c-code" style="width:31.6%" title="880 tests"></i></div><span class="val">880</span></div>
-        <div class="row"><span class="lab">Art · town kit</span><div class="track"><i class="c-code" style="width:33.5%" title="931 tests"></i></div><span class="val">931</span></div>
-        <div class="row"><span class="lab">Art · enemies</span><div class="track"><i class="c-code" style="width:34.1%" title="948 tests"></i></div><span class="val">948</span></div>
-        <div class="row"><span class="lab">Art · weapons</span><div class="track"><i class="c-code" style="width:34.7%" title="967 tests"></i></div><span class="val">967</span></div>
-        <div class="row"><span class="lab">Art · VFX</span><div class="track"><i class="c-code" style="width:36.2%" title="1,008 tests"></i></div><span class="val">1,008</span></div>
-        <div class="row"><span class="lab">Art · audio</span><div class="track"><i class="c-code" style="width:38.6%" title="1,075 tests"></i></div><span class="val">1,075</span></div>
-        <div class="row"><span class="lab">Weapon sway</span><div class="track"><i class="c-code" style="width:39.2%" title="1,090 tests"></i></div><span class="val">1,090</span></div>
-        <div class="row"><span class="lab">Perk machines</span><div class="track"><i class="c-code" style="width:39.9%" title="1,110 tests"></i></div><span class="val">1,110</span></div>
-        <div class="row"><span class="lab">Gun detail</span><div class="track"><i class="c-code" style="width:41%" title="1,142 tests"></i></div><span class="val">1,142</span></div>
-        <div class="row"><span class="lab">Reload sounds</span><div class="track"><i class="c-code" style="width:41.4%" title="1,151 tests"></i></div><span class="val">1,151</span></div>
-        <div class="row"><span class="lab">Relics 1</span><div class="track"><i class="c-code" style="width:42.5%" title="1,183 tests"></i></div><span class="val">1,183</span></div>
-        <div class="row"><span class="lab">Relics 2</span><div class="track"><i class="c-code" style="width:43.5%" title="1,210 tests"></i></div><span class="val">1,210</span></div>
-        <div class="row"><span class="lab">Relics 3</span><div class="track"><i class="c-code" style="width:44.4%" title="1,235 tests"></i></div><span class="val">1,235</span></div>
-        <div class="row"><span class="lab">Relics 4</span><div class="track"><i class="c-code" style="width:45.5%" title="1,265 tests"></i></div><span class="val">1,265</span></div>
-        <div class="row"><span class="lab">Relics 5</span><div class="track"><i class="c-code" style="width:46.1%" title="1,282 tests"></i></div><span class="val">1,282</span></div>
-        <div class="row"><span class="lab">Door clear</span><div class="track"><i class="c-code" style="width:46.5%" title="1,293 tests"></i></div><span class="val">1,293</span></div>
-        <div class="row"><span class="lab">Ammo ×2</span><div class="track"><i class="c-code" style="width:46.9%" title="1,305 tests"></i></div><span class="val">1,305</span></div>
-        <div class="row"><span class="lab">Star-glass v2</span><div class="track"><i class="c-code" style="width:47.4%" title="1,319 tests"></i></div><span class="val">1,319</span></div>
-        <div class="row"><span class="lab">Powder flasks</span><div class="track"><i class="c-code" style="width:49.5%" title="1,378 tests"></i></div><span class="val">1,378</span></div>
-        <div class="row"><span class="lab">Mac haptics</span><div class="track"><i class="c-code" style="width:50.2%" title="1,396 tests"></i></div><span class="val">1,396</span></div>
-        <div class="row"><span class="lab">Lantern</span><div class="track"><i class="c-code" style="width:51.3%" title="1,428 tests"></i></div><span class="val">1,428</span></div>
-        <div class="row"><span class="lab">Bell lure</span><div class="track"><i class="c-code" style="width:52.3%" title="1,455 tests"></i></div><span class="val">1,455</span></div>
-        <div class="row"><span class="lab">Enemy models</span><div class="track"><i class="c-code" style="width:53%" title="1,475 tests"></i></div><span class="val">1,475</span></div>
-        <div class="row"><span class="lab">Enemy animation</span><div class="track"><i class="c-code" style="width:54%" title="1,503 tests"></i></div><span class="val">1,503</span></div>
-        <div class="row"><span class="lab">Town detail</span><div class="track"><i class="c-code" style="width:54.8%" title="1,526 tests"></i></div><span class="val">1,526</span></div>
-        <div class="row"><span class="lab">Landmarks</span><div class="track"><i class="c-code" style="width:54.9%" title="1,528 tests"></i></div><span class="val">1,528</span></div>
-        <div class="row"><span class="lab">Lite AO</span><div class="track"><i class="c-code" style="width:55.6%" title="1,546 tests"></i></div><span class="val">1,546</span></div>
-        <div class="row"><span class="lab">Rim light</span><div class="track"><i class="c-code" style="width:56%" title="1,559 tests"></i></div><span class="val">1,559</span></div>
-        <div class="row"><span class="lab">Dev panel</span><div class="track"><i class="c-code" style="width:56.6%" title="1,575 tests"></i></div><span class="val">1,575</span></div>
-        <div class="row"><span class="lab">Cliff</span><div class="track"><i class="c-code" style="width:57%" title="1,587 tests"></i></div><span class="val">1,587</span></div>
-        <div class="row"><span class="lab">Fisher&#39;s Stair</span><div class="track"><i class="c-code" style="width:57.3%" title="1,594 tests"></i></div><span class="val">1,594</span></div>
-        <div class="row"><span class="lab">Cliff art</span><div class="track"><i class="c-code" style="width:57.8%" title="1,609 tests"></i></div><span class="val">1,609</span></div>
-        <div class="row"><span class="lab">Lamp engine</span><div class="track"><i class="c-code" style="width:58.4%" title="1,626 tests"></i></div><span class="val">1,626</span></div>
-        <div class="row"><span class="lab">Hero buildings</span><div class="track"><i class="c-code" style="width:59.4%" title="1,652 tests"></i></div><span class="val">1,652</span></div>
-        <div class="row"><span class="lab">Arrival intro</span><div class="track"><i class="c-code" style="width:60%" title="1,669 tests"></i></div><span class="val">1,669</span></div>
-        <div class="row"><span class="lab">Chapel</span><div class="track"><i class="c-code" style="width:60.7%" title="1,688 tests"></i></div><span class="val">1,688</span></div>
-        <div class="row"><span class="lab">Outside views</span><div class="track"><i class="c-code" style="width:61.1%" title="1,700 tests"></i></div><span class="val">1,700</span></div>
-        <div class="row"><span class="lab">Studio intro</span><div class="track"><i class="c-code" style="width:61.5%" title="1,712 tests"></i></div><span class="val">1,712</span></div>
-        <div class="row"><span class="lab">Starlit Edge</span><div class="track"><i class="c-code" style="width:61.9%" title="1,724 tests"></i></div><span class="val">1,724</span></div>
-        <div class="row"><span class="lab">Anvil ladder</span><div class="track"><i class="c-code" style="width:62.7%" title="1,744 tests"></i></div><span class="val">1,744</span></div>
-        <div class="row"><span class="lab">Tier glow</span><div class="track"><i class="c-code" style="width:63.3%" title="1,763 tests"></i></div><span class="val">1,763</span></div>
-        <div class="row"><span class="lab">Points ledger</span><div class="track"><i class="c-code" style="width:64%" title="1,780 tests"></i></div><span class="val">1,780</span></div>
-        <div class="row"><span class="lab">Sea</span><div class="track"><i class="c-code" style="width:64.7%" title="1,801 tests"></i></div><span class="val">1,801</span></div>
-        <div class="row"><span class="lab">Menu polish</span><div class="track"><i class="c-code" style="width:65.4%" title="1,820 tests"></i></div><span class="val">1,820</span></div>
-        <div class="row"><span class="lab">Wind</span><div class="track"><i class="c-code" style="width:66%" title="1,838 tests"></i></div><span class="val">1,838</span></div>
-        <div class="row"><span class="lab">Gable fix</span><div class="track"><i class="c-code" style="width:66.2%" title="1,843 tests"></i></div><span class="val">1,843</span></div>
-        <div class="row"><span class="lab">Studio music</span><div class="track"><i class="c-code" style="width:66.4%" title="1,847 tests"></i></div><span class="val">1,847</span></div>
-        <div class="row"><span class="lab">Drowned looks</span><div class="track"><i class="c-code" style="width:66.8%" title="1,859 tests"></i></div><span class="val">1,859</span></div>
-        <div class="row"><span class="lab">Drowned motion</span><div class="track"><i class="c-code" style="width:67.5%" title="1,879 tests"></i></div><span class="val">1,879</span></div>
-        <div class="row"><span class="lab">Undercroft</span><div class="track"><i class="c-code" style="width:68.1%" title="1,895 tests"></i></div><span class="val">1,895</span></div>
-        <div class="row"><span class="lab">Starlane</span><div class="track"><i class="c-code" style="width:68.8%" title="1,916 tests"></i></div><span class="val">1,916</span></div>
-        <div class="row"><span class="lab">Crater art</span><div class="track"><i class="c-code" style="width:69.4%" title="1,931 tests"></i></div><span class="val">1,931</span></div>
-        <div class="row"><span class="lab">Undercroft v2</span><div class="track"><i class="c-code" style="width:69.7%" title="1,939 tests"></i></div><span class="val">1,939</span></div>
-        <div class="row"><span class="lab">Chest art</span><div class="track"><i class="c-code" style="width:69.9%" title="1,945 tests"></i></div><span class="val">1,945</span></div>
-        <div class="row"><span class="lab">Pistol art</span><div class="track"><i class="c-code" style="width:70.1%" title="1,951 tests"></i></div><span class="val">1,951</span></div>
-        <div class="row"><span class="lab">SMG &amp; shotgun</span><div class="track"><i class="c-code" style="width:70.5%" title="1,961 tests"></i></div><span class="val">1,961</span></div>
-        <div class="row"><span class="lab">Long guns</span><div class="track"><i class="c-code" style="width:70.6%" title="1,966 tests"></i></div><span class="val">1,966</span></div>
-        <div class="row"><span class="lab">Anvil art</span><div class="track"><i class="c-code" style="width:70.9%" title="1,972 tests"></i></div><span class="val">1,972</span></div>
-        <div class="row"><span class="lab">Starbow look</span><div class="track"><i class="c-code" style="width:71.4%" title="1,986 tests"></i></div><span class="val">1,986</span></div>
-        <div class="row"><span class="lab">Fire patch</span><div class="track"><i class="c-code" style="width:72.1%" title="2,006 tests"></i></div><span class="val">2,006</span></div>
-        <div class="row"><span class="lab">Enemy geometry</span><div class="track"><i class="c-code" style="width:72.4%" title="2,015 tests"></i></div><span class="val">2,015</span></div>
-        <div class="row"><span class="lab">Juice · combat</span><div class="track"><i class="c-code" style="width:74.2%" title="2,064 tests"></i></div><span class="val">2,064</span></div>
-        <div class="row"><span class="lab">Juice · level-up</span><div class="track"><i class="c-code" style="width:74.9%" title="2,084 tests"></i></div><span class="val">2,084</span></div>
-        <div class="row"><span class="lab">Relic buff</span><div class="track"><i class="c-code" style="width:76%" title="2,114 tests"></i></div><span class="val">2,114</span></div>
-        <div class="row"><span class="lab">Level-up controls</span><div class="track"><i class="c-code" style="width:77.4%" title="2,155 tests"></i></div><span class="val">2,155</span></div>
-        <div class="row"><span class="lab">Families 1</span><div class="track"><i class="c-code" style="width:79.4%" title="2,211 tests"></i></div><span class="val">2,211</span></div>
-        <div class="row"><span class="lab">Families 2</span><div class="track"><i class="c-code" style="width:80.5%" title="2,240 tests"></i></div><span class="val">2,240</span></div>
-        <div class="row"><span class="lab">Logbook</span><div class="track"><i class="c-code" style="width:82.3%" title="2,290 tests"></i></div><span class="val">2,290</span></div>
-        <div class="row"><span class="lab">Logbook cards</span><div class="track"><i class="c-code" style="width:83.5%" title="2,323 tests"></i></div><span class="val">2,323</span></div>
-        <div class="row"><span class="lab">Logbook page</span><div class="track"><i class="c-code" style="width:84.2%" title="2,342 tests"></i></div><span class="val">2,342</span></div>
-        <div class="row"><span class="lab">Kits &amp; charms</span><div class="track"><i class="c-code" style="width:85.1%" title="2,367 tests"></i></div><span class="val">2,367</span></div>
-        <div class="row"><span class="lab">Altars</span><div class="track"><i class="c-code" style="width:86.1%" title="2,395 tests"></i></div><span class="val">2,395</span></div>
-        <div class="row"><span class="lab">Bounty</span><div class="track"><i class="c-code" style="width:87%" title="2,422 tests"></i></div><span class="val">2,422</span></div>
-        <div class="row"><span class="lab">Lockdown</span><div class="track"><i class="c-code" style="width:87.7%" title="2,440 tests"></i></div><span class="val">2,440</span></div>
-        <div class="row"><span class="lab">Elites</span><div class="track"><i class="c-code" style="width:88.9%" title="2,473 tests"></i></div><span class="val">2,473</span></div>
-        <div class="row"><span class="lab">Wreck crates</span><div class="track"><i class="c-code" style="width:90.3%" title="2,514 tests"></i></div><span class="val">2,514</span></div>
-        <div class="row"><span class="lab">Elite affixes</span><div class="track"><i class="c-code" style="width:91.3%" title="2,540 tests"></i></div><span class="val">2,540</span></div>
-        <div class="row"><span class="lab">Playtest fixes</span><div class="track"><i class="c-code" style="width:92.2%" title="2,567 tests"></i></div><span class="val">2,567</span></div>
-        <div class="row"><span class="lab">Enemy heads</span><div class="track"><i class="c-code" style="width:93.5%" title="2,601 tests"></i></div><span class="val">2,601</span></div>
-        <div class="row"><span class="lab">Starglass Basin</span><div class="track"><i class="c-code" style="width:94.1%" title="2,620 tests"></i></div><span class="val">2,620</span></div>
-        <div class="row"><span class="lab">Lantern Square</span><div class="track"><i class="c-code" style="width:95%" title="2,643 tests"></i></div><span class="val">2,643</span></div>
-        <div class="row"><span class="lab">Cannery works</span><div class="track"><i class="c-code" style="width:95.6%" title="2,661 tests"></i></div><span class="val">2,661</span></div>
-        <div class="row"><span class="lab">Storm Wall</span><div class="track"><i class="c-code" style="width:96.2%" title="2,677 tests"></i></div><span class="val">2,677</span></div>
-        <div class="row"><span class="lab">Crates &amp; barrels</span><div class="track"><i class="c-code" style="width:96.6%" title="2,687 tests"></i></div><span class="val">2,687</span></div>
-        <div class="row"><span class="lab">Workflow speedup</span><div class="track"><i class="c-code" style="width:96.7%" title="2,690 tests"></i></div><span class="val">2,690</span></div>
-        <div class="row"><span class="lab">Tunnels art</span><div class="track"><i class="c-code" style="width:97.2%" title="2,706 tests"></i></div><span class="val">2,706</span></div>
-        <div class="row"><span class="lab">Menu shots</span><div class="track"><i class="c-code" style="width:97.4%" title="2,712 tests"></i></div><span class="val">2,712</span></div>
-        <div class="row"><span class="lab">Organic flanks</span><div class="track"><i class="c-code" style="width:98%" title="2,727 tests"></i></div><span class="val">2,727</span></div>
-        <div class="row"><span class="lab">Arms &amp; reloads</span><div class="track"><i class="c-code" style="width:99.4%" title="2,765 tests"></i></div><span class="val">2,765</span></div>
-        <div class="row"><span class="lab">HUD fix</span><div class="track"><i class="c-code" style="width:99.4%" title="2,767 tests"></i></div><span class="val">2,767</span></div>
-        <div class="row"><span class="lab">Reload fix</span><div class="track"><i class="c-code" style="width:100%" title="2,783 tests"></i></div><span class="val">2,783</span></div>
+      <div class="rows" role="img" aria-label="Tests passing grew from 25 to 245 by the end of Milestone 2, 365 at the end of Milestone 3, 570 at the end of Milestone 4, 667 after the UI pass, 1,090 after the Milestone 5 art pass, 1,455 with the relics and new weapons 1,847 after the second art pass, the cliff and the points sink, 2,006 after the Undercroft, the Starlane and the hero art, 2,567 after the run rewards, 2,767 after the enemy heads, the area art and the arms, 2,783 when Milestone 5 closed, and 3,100 after the enemy overhaul and Chapel Row.">
+        <div class="row"><span class="lab">Controller</span><div class="track"><i class="c-code" style="width:0.8%" title="25 tests"></i></div><span class="val">25</span></div>
+        <div class="row"><span class="lab">Milestone 1</span><div class="track"><i class="c-code" style="width:1.5%" title="47 tests"></i></div><span class="val">47</span></div>
+        <div class="row"><span class="lab">Power-ups</span><div class="track"><i class="c-code" style="width:3.2%" title="100 tests"></i></div><span class="val">100</span></div>
+        <div class="row"><span class="lab">Perks</span><div class="track"><i class="c-code" style="width:5%" title="155 tests"></i></div><span class="val">155</span></div>
+        <div class="row"><span class="lab">Chest</span><div class="track"><i class="c-code" style="width:5.6%" title="174 tests"></i></div><span class="val">174</span></div>
+        <div class="row"><span class="lab">Star Anvil</span><div class="track"><i class="c-code" style="width:6.2%" title="193 tests"></i></div><span class="val">193</span></div>
+        <div class="row"><span class="lab">Star shards</span><div class="track"><i class="c-code" style="width:7.1%" title="221 tests"></i></div><span class="val">221</span></div>
+        <div class="row"><span class="lab">Game feel</span><div class="track"><i class="c-code" style="width:7.9%" title="245 tests"></i></div><span class="val">245</span></div>
+        <div class="row"><span class="lab">M3 · hounds</span><div class="track"><i class="c-code" style="width:10.9%" title="338 tests"></i></div><span class="val">338</span></div>
+        <div class="row"><span class="lab">M3 · shield</span><div class="track"><i class="c-code" style="width:11.8%" title="365 tests"></i></div><span class="val">365</span></div>
+        <div class="row"><span class="lab">Polish</span><div class="track"><i class="c-code" style="width:14.1%" title="437 tests"></i></div><span class="val">437</span></div>
+        <div class="row"><span class="lab">M4 · Starbow</span><div class="track"><i class="c-code" style="width:14.9%" title="461 tests"></i></div><span class="val">461</span></div>
+        <div class="row"><span class="lab">M4 · unlock</span><div class="track"><i class="c-code" style="width:15.3%" title="475 tests"></i></div><span class="val">475</span></div>
+        <div class="row"><span class="lab">Chest beacon</span><div class="track"><i class="c-code" style="width:15.8%" title="490 tests"></i></div><span class="val">490</span></div>
+        <div class="row"><span class="lab">M4 · Lanternflame</span><div class="track"><i class="c-code" style="width:16.7%" title="518 tests"></i></div><span class="val">518</span></div>
+        <div class="row"><span class="lab">M4 · Saltglass</span><div class="track"><i class="c-code" style="width:17.3%" title="537 tests"></i></div><span class="val">537</span></div>
+        <div class="row"><span class="lab">M4 · Riptide</span><div class="track"><i class="c-code" style="width:17.9%" title="556 tests"></i></div><span class="val">556</span></div>
+        <div class="row"><span class="lab">M4 · Abyss</span><div class="track"><i class="c-code" style="width:18.4%" title="570 tests"></i></div><span class="val">570</span></div>
+        <div class="row"><span class="lab">UI · menus</span><div class="track"><i class="c-code" style="width:19.5%" title="605 tests"></i></div><span class="val">605</span></div>
+        <div class="row"><span class="lab">UI · HUD</span><div class="track"><i class="c-code" style="width:20.4%" title="633 tests"></i></div><span class="val">633</span></div>
+        <div class="row"><span class="lab">UI · cards</span><div class="track"><i class="c-code" style="width:21.1%" title="654 tests"></i></div><span class="val">654</span></div>
+        <div class="row"><span class="lab">Playtest build</span><div class="track"><i class="c-code" style="width:21.5%" title="667 tests"></i></div><span class="val">667</span></div>
+        <div class="row"><span class="lab">M5 · Bellringer</span><div class="track"><i class="c-code" style="width:22.6%" title="701 tests"></i></div><span class="val">701</span></div>
+        <div class="row"><span class="lab">M5 · lens &amp; logs</span><div class="track"><i class="c-code" style="width:23.4%" title="726 tests"></i></div><span class="val">726</span></div>
+        <div class="row"><span class="lab">M5 · midnight</span><div class="track"><i class="c-code" style="width:24.4%" title="755 tests"></i></div><span class="val">755</span></div>
+        <div class="row"><span class="lab">M5 · Keeper P1</span><div class="track"><i class="c-code" style="width:25.8%" title="800 tests"></i></div><span class="val">800</span></div>
+        <div class="row"><span class="lab">M5 · Keeper P2–3</span><div class="track"><i class="c-code" style="width:26.8%" title="832 tests"></i></div><span class="val">832</span></div>
+        <div class="row"><span class="lab">M5 · victory</span><div class="track"><i class="c-code" style="width:27.4%" title="848 tests"></i></div><span class="val">848</span></div>
+        <div class="row"><span class="lab">Art · lighting</span><div class="track"><i class="c-code" style="width:28.4%" title="880 tests"></i></div><span class="val">880</span></div>
+        <div class="row"><span class="lab">Art · town kit</span><div class="track"><i class="c-code" style="width:30%" title="931 tests"></i></div><span class="val">931</span></div>
+        <div class="row"><span class="lab">Art · enemies</span><div class="track"><i class="c-code" style="width:30.6%" title="948 tests"></i></div><span class="val">948</span></div>
+        <div class="row"><span class="lab">Art · weapons</span><div class="track"><i class="c-code" style="width:31.2%" title="967 tests"></i></div><span class="val">967</span></div>
+        <div class="row"><span class="lab">Art · VFX</span><div class="track"><i class="c-code" style="width:32.5%" title="1,008 tests"></i></div><span class="val">1,008</span></div>
+        <div class="row"><span class="lab">Art · audio</span><div class="track"><i class="c-code" style="width:34.7%" title="1,075 tests"></i></div><span class="val">1,075</span></div>
+        <div class="row"><span class="lab">Weapon sway</span><div class="track"><i class="c-code" style="width:35.2%" title="1,090 tests"></i></div><span class="val">1,090</span></div>
+        <div class="row"><span class="lab">Perk machines</span><div class="track"><i class="c-code" style="width:35.8%" title="1,110 tests"></i></div><span class="val">1,110</span></div>
+        <div class="row"><span class="lab">Gun detail</span><div class="track"><i class="c-code" style="width:36.8%" title="1,142 tests"></i></div><span class="val">1,142</span></div>
+        <div class="row"><span class="lab">Reload sounds</span><div class="track"><i class="c-code" style="width:37.1%" title="1,151 tests"></i></div><span class="val">1,151</span></div>
+        <div class="row"><span class="lab">Relics 1</span><div class="track"><i class="c-code" style="width:38.2%" title="1,183 tests"></i></div><span class="val">1,183</span></div>
+        <div class="row"><span class="lab">Relics 2</span><div class="track"><i class="c-code" style="width:39%" title="1,210 tests"></i></div><span class="val">1,210</span></div>
+        <div class="row"><span class="lab">Relics 3</span><div class="track"><i class="c-code" style="width:39.8%" title="1,235 tests"></i></div><span class="val">1,235</span></div>
+        <div class="row"><span class="lab">Relics 4</span><div class="track"><i class="c-code" style="width:40.8%" title="1,265 tests"></i></div><span class="val">1,265</span></div>
+        <div class="row"><span class="lab">Relics 5</span><div class="track"><i class="c-code" style="width:41.4%" title="1,282 tests"></i></div><span class="val">1,282</span></div>
+        <div class="row"><span class="lab">Door clear</span><div class="track"><i class="c-code" style="width:41.7%" title="1,293 tests"></i></div><span class="val">1,293</span></div>
+        <div class="row"><span class="lab">Ammo ×2</span><div class="track"><i class="c-code" style="width:42.1%" title="1,305 tests"></i></div><span class="val">1,305</span></div>
+        <div class="row"><span class="lab">Star-glass v2</span><div class="track"><i class="c-code" style="width:42.5%" title="1,319 tests"></i></div><span class="val">1,319</span></div>
+        <div class="row"><span class="lab">Powder flasks</span><div class="track"><i class="c-code" style="width:44.5%" title="1,378 tests"></i></div><span class="val">1,378</span></div>
+        <div class="row"><span class="lab">Mac haptics</span><div class="track"><i class="c-code" style="width:45%" title="1,396 tests"></i></div><span class="val">1,396</span></div>
+        <div class="row"><span class="lab">Lantern</span><div class="track"><i class="c-code" style="width:46.1%" title="1,428 tests"></i></div><span class="val">1,428</span></div>
+        <div class="row"><span class="lab">Bell lure</span><div class="track"><i class="c-code" style="width:46.9%" title="1,455 tests"></i></div><span class="val">1,455</span></div>
+        <div class="row"><span class="lab">Enemy models</span><div class="track"><i class="c-code" style="width:47.6%" title="1,475 tests"></i></div><span class="val">1,475</span></div>
+        <div class="row"><span class="lab">Enemy animation</span><div class="track"><i class="c-code" style="width:48.5%" title="1,503 tests"></i></div><span class="val">1,503</span></div>
+        <div class="row"><span class="lab">Town detail</span><div class="track"><i class="c-code" style="width:49.2%" title="1,526 tests"></i></div><span class="val">1,526</span></div>
+        <div class="row"><span class="lab">Landmarks</span><div class="track"><i class="c-code" style="width:49.3%" title="1,528 tests"></i></div><span class="val">1,528</span></div>
+        <div class="row"><span class="lab">Lite AO</span><div class="track"><i class="c-code" style="width:49.9%" title="1,546 tests"></i></div><span class="val">1,546</span></div>
+        <div class="row"><span class="lab">Rim light</span><div class="track"><i class="c-code" style="width:50.3%" title="1,559 tests"></i></div><span class="val">1,559</span></div>
+        <div class="row"><span class="lab">Dev panel</span><div class="track"><i class="c-code" style="width:50.8%" title="1,575 tests"></i></div><span class="val">1,575</span></div>
+        <div class="row"><span class="lab">Cliff</span><div class="track"><i class="c-code" style="width:51.2%" title="1,587 tests"></i></div><span class="val">1,587</span></div>
+        <div class="row"><span class="lab">Fisher&#39;s Stair</span><div class="track"><i class="c-code" style="width:51.4%" title="1,594 tests"></i></div><span class="val">1,594</span></div>
+        <div class="row"><span class="lab">Cliff art</span><div class="track"><i class="c-code" style="width:51.9%" title="1,609 tests"></i></div><span class="val">1,609</span></div>
+        <div class="row"><span class="lab">Lamp engine</span><div class="track"><i class="c-code" style="width:52.5%" title="1,626 tests"></i></div><span class="val">1,626</span></div>
+        <div class="row"><span class="lab">Hero buildings</span><div class="track"><i class="c-code" style="width:53.3%" title="1,652 tests"></i></div><span class="val">1,652</span></div>
+        <div class="row"><span class="lab">Arrival intro</span><div class="track"><i class="c-code" style="width:53.8%" title="1,669 tests"></i></div><span class="val">1,669</span></div>
+        <div class="row"><span class="lab">Chapel</span><div class="track"><i class="c-code" style="width:54.5%" title="1,688 tests"></i></div><span class="val">1,688</span></div>
+        <div class="row"><span class="lab">Outside views</span><div class="track"><i class="c-code" style="width:54.8%" title="1,700 tests"></i></div><span class="val">1,700</span></div>
+        <div class="row"><span class="lab">Studio intro</span><div class="track"><i class="c-code" style="width:55.2%" title="1,712 tests"></i></div><span class="val">1,712</span></div>
+        <div class="row"><span class="lab">Starlit Edge</span><div class="track"><i class="c-code" style="width:55.6%" title="1,724 tests"></i></div><span class="val">1,724</span></div>
+        <div class="row"><span class="lab">Anvil ladder</span><div class="track"><i class="c-code" style="width:56.3%" title="1,744 tests"></i></div><span class="val">1,744</span></div>
+        <div class="row"><span class="lab">Tier glow</span><div class="track"><i class="c-code" style="width:56.9%" title="1,763 tests"></i></div><span class="val">1,763</span></div>
+        <div class="row"><span class="lab">Points ledger</span><div class="track"><i class="c-code" style="width:57.4%" title="1,780 tests"></i></div><span class="val">1,780</span></div>
+        <div class="row"><span class="lab">Sea</span><div class="track"><i class="c-code" style="width:58.1%" title="1,801 tests"></i></div><span class="val">1,801</span></div>
+        <div class="row"><span class="lab">Menu polish</span><div class="track"><i class="c-code" style="width:58.7%" title="1,820 tests"></i></div><span class="val">1,820</span></div>
+        <div class="row"><span class="lab">Wind</span><div class="track"><i class="c-code" style="width:59.3%" title="1,838 tests"></i></div><span class="val">1,838</span></div>
+        <div class="row"><span class="lab">Gable fix</span><div class="track"><i class="c-code" style="width:59.5%" title="1,843 tests"></i></div><span class="val">1,843</span></div>
+        <div class="row"><span class="lab">Studio music</span><div class="track"><i class="c-code" style="width:59.6%" title="1,847 tests"></i></div><span class="val">1,847</span></div>
+        <div class="row"><span class="lab">Drowned looks</span><div class="track"><i class="c-code" style="width:60%" title="1,859 tests"></i></div><span class="val">1,859</span></div>
+        <div class="row"><span class="lab">Drowned motion</span><div class="track"><i class="c-code" style="width:60.6%" title="1,879 tests"></i></div><span class="val">1,879</span></div>
+        <div class="row"><span class="lab">Undercroft</span><div class="track"><i class="c-code" style="width:61.1%" title="1,895 tests"></i></div><span class="val">1,895</span></div>
+        <div class="row"><span class="lab">Starlane</span><div class="track"><i class="c-code" style="width:61.8%" title="1,916 tests"></i></div><span class="val">1,916</span></div>
+        <div class="row"><span class="lab">Crater art</span><div class="track"><i class="c-code" style="width:62.3%" title="1,931 tests"></i></div><span class="val">1,931</span></div>
+        <div class="row"><span class="lab">Undercroft v2</span><div class="track"><i class="c-code" style="width:62.5%" title="1,939 tests"></i></div><span class="val">1,939</span></div>
+        <div class="row"><span class="lab">Chest art</span><div class="track"><i class="c-code" style="width:62.7%" title="1,945 tests"></i></div><span class="val">1,945</span></div>
+        <div class="row"><span class="lab">Pistol art</span><div class="track"><i class="c-code" style="width:62.9%" title="1,951 tests"></i></div><span class="val">1,951</span></div>
+        <div class="row"><span class="lab">SMG &amp; shotgun</span><div class="track"><i class="c-code" style="width:63.3%" title="1,961 tests"></i></div><span class="val">1,961</span></div>
+        <div class="row"><span class="lab">Long guns</span><div class="track"><i class="c-code" style="width:63.4%" title="1,966 tests"></i></div><span class="val">1,966</span></div>
+        <div class="row"><span class="lab">Anvil art</span><div class="track"><i class="c-code" style="width:63.6%" title="1,972 tests"></i></div><span class="val">1,972</span></div>
+        <div class="row"><span class="lab">Starbow look</span><div class="track"><i class="c-code" style="width:64.1%" title="1,986 tests"></i></div><span class="val">1,986</span></div>
+        <div class="row"><span class="lab">Fire patch</span><div class="track"><i class="c-code" style="width:64.7%" title="2,006 tests"></i></div><span class="val">2,006</span></div>
+        <div class="row"><span class="lab">Enemy geometry</span><div class="track"><i class="c-code" style="width:65%" title="2,015 tests"></i></div><span class="val">2,015</span></div>
+        <div class="row"><span class="lab">Juice · combat</span><div class="track"><i class="c-code" style="width:66.6%" title="2,064 tests"></i></div><span class="val">2,064</span></div>
+        <div class="row"><span class="lab">Juice · level-up</span><div class="track"><i class="c-code" style="width:67.2%" title="2,084 tests"></i></div><span class="val">2,084</span></div>
+        <div class="row"><span class="lab">Relic buff</span><div class="track"><i class="c-code" style="width:68.2%" title="2,114 tests"></i></div><span class="val">2,114</span></div>
+        <div class="row"><span class="lab">Level-up controls</span><div class="track"><i class="c-code" style="width:69.5%" title="2,155 tests"></i></div><span class="val">2,155</span></div>
+        <div class="row"><span class="lab">Families 1</span><div class="track"><i class="c-code" style="width:71.3%" title="2,211 tests"></i></div><span class="val">2,211</span></div>
+        <div class="row"><span class="lab">Families 2</span><div class="track"><i class="c-code" style="width:72.3%" title="2,240 tests"></i></div><span class="val">2,240</span></div>
+        <div class="row"><span class="lab">Logbook</span><div class="track"><i class="c-code" style="width:73.9%" title="2,290 tests"></i></div><span class="val">2,290</span></div>
+        <div class="row"><span class="lab">Logbook cards</span><div class="track"><i class="c-code" style="width:74.9%" title="2,323 tests"></i></div><span class="val">2,323</span></div>
+        <div class="row"><span class="lab">Logbook page</span><div class="track"><i class="c-code" style="width:75.5%" title="2,342 tests"></i></div><span class="val">2,342</span></div>
+        <div class="row"><span class="lab">Kits &amp; charms</span><div class="track"><i class="c-code" style="width:76.4%" title="2,367 tests"></i></div><span class="val">2,367</span></div>
+        <div class="row"><span class="lab">Altars</span><div class="track"><i class="c-code" style="width:77.3%" title="2,395 tests"></i></div><span class="val">2,395</span></div>
+        <div class="row"><span class="lab">Bounty</span><div class="track"><i class="c-code" style="width:78.1%" title="2,422 tests"></i></div><span class="val">2,422</span></div>
+        <div class="row"><span class="lab">Lockdown</span><div class="track"><i class="c-code" style="width:78.7%" title="2,440 tests"></i></div><span class="val">2,440</span></div>
+        <div class="row"><span class="lab">Elites</span><div class="track"><i class="c-code" style="width:79.8%" title="2,473 tests"></i></div><span class="val">2,473</span></div>
+        <div class="row"><span class="lab">Wreck crates</span><div class="track"><i class="c-code" style="width:81.1%" title="2,514 tests"></i></div><span class="val">2,514</span></div>
+        <div class="row"><span class="lab">Elite affixes</span><div class="track"><i class="c-code" style="width:81.9%" title="2,540 tests"></i></div><span class="val">2,540</span></div>
+        <div class="row"><span class="lab">Playtest fixes</span><div class="track"><i class="c-code" style="width:82.8%" title="2,567 tests"></i></div><span class="val">2,567</span></div>
+        <div class="row"><span class="lab">Enemy heads</span><div class="track"><i class="c-code" style="width:83.9%" title="2,601 tests"></i></div><span class="val">2,601</span></div>
+        <div class="row"><span class="lab">Starglass Basin</span><div class="track"><i class="c-code" style="width:84.5%" title="2,620 tests"></i></div><span class="val">2,620</span></div>
+        <div class="row"><span class="lab">Lantern Square</span><div class="track"><i class="c-code" style="width:85.3%" title="2,643 tests"></i></div><span class="val">2,643</span></div>
+        <div class="row"><span class="lab">Cannery works</span><div class="track"><i class="c-code" style="width:85.8%" title="2,661 tests"></i></div><span class="val">2,661</span></div>
+        <div class="row"><span class="lab">Storm Wall</span><div class="track"><i class="c-code" style="width:86.4%" title="2,677 tests"></i></div><span class="val">2,677</span></div>
+        <div class="row"><span class="lab">Crates &amp; barrels</span><div class="track"><i class="c-code" style="width:86.7%" title="2,687 tests"></i></div><span class="val">2,687</span></div>
+        <div class="row"><span class="lab">Workflow speedup</span><div class="track"><i class="c-code" style="width:86.8%" title="2,690 tests"></i></div><span class="val">2,690</span></div>
+        <div class="row"><span class="lab">Tunnels art</span><div class="track"><i class="c-code" style="width:87.3%" title="2,706 tests"></i></div><span class="val">2,706</span></div>
+        <div class="row"><span class="lab">Menu shots</span><div class="track"><i class="c-code" style="width:87.5%" title="2,712 tests"></i></div><span class="val">2,712</span></div>
+        <div class="row"><span class="lab">Organic flanks</span><div class="track"><i class="c-code" style="width:88%" title="2,727 tests"></i></div><span class="val">2,727</span></div>
+        <div class="row"><span class="lab">Arms &amp; reloads</span><div class="track"><i class="c-code" style="width:89.2%" title="2,765 tests"></i></div><span class="val">2,765</span></div>
+        <div class="row"><span class="lab">HUD fix</span><div class="track"><i class="c-code" style="width:89.3%" title="2,767 tests"></i></div><span class="val">2,767</span></div>
+        <div class="row"><span class="lab">Reload fix</span><div class="track"><i class="c-code" style="width:89.8%" title="2,783 tests"></i></div><span class="val">2,783</span></div>
+        <div class="row"><span class="lab">Dockhand</span><div class="track"><i class="c-code" style="width:93.5%" title="2,899 tests"></i></div><span class="val">2,899</span></div>
+        <div class="row"><span class="lab">Netter &amp; Floater</span><div class="track"><i class="c-code" style="width:94.7%" title="2,936 tests"></i></div><span class="val">2,936</span></div>
+        <div class="row"><span class="lab">Tidecrawler</span><div class="track"><i class="c-code" style="width:95.4%" title="2,956 tests"></i></div><span class="val">2,956</span></div>
+        <div class="row"><span class="lab">Tidecaller</span><div class="track"><i class="c-code" style="width:95.8%" title="2,970 tests"></i></div><span class="val">2,970</span></div>
+        <div class="row"><span class="lab">Bellringer</span><div class="track"><i class="c-code" style="width:96.5%" title="2,990 tests"></i></div><span class="val">2,990</span></div>
+        <div class="row"><span class="lab">Brine Hound</span><div class="track"><i class="c-code" style="width:97.4%" title="3,019 tests"></i></div><span class="val">3,019</span></div>
+        <div class="row"><span class="lab">Elite crowns</span><div class="track"><i class="c-code" style="width:98%" title="3,038 tests"></i></div><span class="val">3,038</span></div>
+        <div class="row"><span class="lab">The Keeper</span><div class="track"><i class="c-code" style="width:98.8%" title="3,063 tests"></i></div><span class="val">3,063</span></div>
+        <div class="row"><span class="lab">Env audit</span><div class="track"><i class="c-code" style="width:99.1%" title="3,072 tests"></i></div><span class="val">3,072</span></div>
+        <div class="row"><span class="lab">Chapel Row</span><div class="track"><i class="c-code" style="width:100%" title="3,100 tests"></i></div><span class="val">3,100</span></div>
       </div>
-      <p class="note">EditMode tests for the plain-C# rules: damage, ammo, points, round scaling, drop odds, perks, chest rolls, upgrades, elements, XP, level-up rolls, shake, springs, flinch, hit-stop, spawning, the lighthouse warm-up, hound schedules, the knife, the shield, the sky, fire timing, the Drowned variants, the bow, the tides, the chest flare, the quest steps, the paths, settings, the HUD model, notifications, the build script, the Bellringer, the main quest, the Keeper fight, victory records, the art kit's safety checks, effects budgets, the audio and music rules, the weapon sway, reloads, relics, door clearing, flasks, rumble, the Lantern, the bell lure, the enemy detail and animation timings, the cliff, the hero buildings, the intros, the dev panel, the Anvil ladder, the weapon glow, the points model, the sea, the wind, the menu, the Drowned's gaits and deaths, the Undercroft, the Starlane, the hero models, the Starbow glow, the fire patch, the crit and juice rules, level-up controls, build families and keystones, the Logbook save and challenges, the altars and pacts, elites, wreck crates, the shield part spots, the enemy heads and blinking, the Basin, Harbour, Cannery, Sea Wall and tunnel art, crates and barrels, the menu shots, the reshaped flanks, the arms and the left-hand reloads with their clipping check, and the HUD layout. The Stop hook runs all of them before a session can finish. Counts after the fire patch come from the test attributes in git, which run about 20 below the Editor's own count; the Playtest fixes bar is the Editor's count, and the bars after it add the new test attributes from git.</p>
+      <p class="note">EditMode tests for the plain-C# rules: damage, ammo, points, round scaling, drop odds, perks, chest rolls, upgrades, elements, XP, level-up rolls, shake, springs, flinch, hit-stop, spawning, the lighthouse warm-up, hound schedules, the knife, the shield, the sky, fire timing, the Drowned variants, the bow, the tides, the chest flare, the quest steps, the paths, settings, the HUD model, notifications, the build script, the Bellringer, the main quest, the Keeper fight, victory records, the art kit's safety checks, effects budgets, the audio and music rules, the weapon sway, reloads, relics, door clearing, flasks, rumble, the Lantern, the bell lure, the enemy detail and animation timings, the cliff, the hero buildings, the intros, the dev panel, the Anvil ladder, the weapon glow, the points model, the sea, the wind, the menu, the Drowned's gaits and deaths, the Undercroft, the Starlane, the hero models, the Starbow glow, the fire patch, the crit and juice rules, level-up controls, build families and keystones, the Logbook save and challenges, the altars and pacts, elites, wreck crates, the shield part spots, the enemy heads and blinking, the Basin, Harbour, Cannery, Sea Wall and tunnel art, crates and barrels, the menu shots, the reshaped flanks, the arms and the left-hand reloads with their clipping check, the HUD layout, the enemy capture rig, the skinned enemies and their look and motion rules, the Keeper's arm poses, the environment capture rig and Chapel Row. The Stop hook runs all of them before a session can finish. Counts after the fire patch come from the test attributes in git, which run about 20 below the Editor's own count; the Playtest fixes bar is the Editor's count, and the bars after it add the new test attributes from git.</p>
     </div>
   </div>
 </section>
@@ -799,6 +836,168 @@ details[open] summary { margin-bottom: 8px; }
     <h2>Log</h2>
   </div>
   <div class="log">
+
+    <!-- GROUP: Milestone 6 enemy + environment overhaul -->
+    <div class="log-divider">Milestone 6 · the Drowned rebuilt, and the first street</div>
+
+    <!-- ENTRY: 6.9 Chapel Row -->
+    <article class="entry" id="m6-chapel">
+      <div class="when"><span class="t">23:49</span><span>8 Dec 2026</span><span class="hash">db453d3</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.9 (visual only) · approved</p>
+        <h3>Chapel Row: the first area rebuilt to match the new enemies</h3>
+        <p>With every enemy redone, the town looked cleaner and flatter than the creatures walking through it. Chapel Row is the test area for the environment pass, chosen by the user after the audit. Like the Dockhand, it had to be approved before any other area is touched.</p>
+        <ul>
+          <li><b>Wet walls.</b> The house walls are cut into columns with rising damp at the foot, a broken salt tide mark, a darker wet band and grime running down from the sills. The skin only goes on Chapel Row's own walls.</li>
+          <li><b>Leaning houses.</b> Upper storeys jut out over the street and sag a little, tall and short houses alternate, and doors are set back into the walls. Four timber flying shores prop the houses apart across the street, and there are oriel windows, muted shutters and party-wall posts.</li>
+          <li><b>The street.</b> Setts and flagstones with recessed joints, a worn track down the middle, gutters and six flush puddles. The handcarts now fill their own colliders, sunk and tilted with their tailboards open. The nave got box pews.</li>
+          <li><b>Nothing you can bump into changed.</b> Colliders, the NavMesh and every gameplay marker are pinned by tests. A contrast check confirms no Drowned is harder to see against the new walls. Turning the pass off rebuilds the old street exactly, and the other areas are unchanged.</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><img src="shots/m6_chapel.jpg" alt="Before and after views down Chapel Row's south lane at night: on the left plain dark walls and a bare street, on the right timber-framed houses leaning in, a flying shore across the top and wet bands along the walls" width="1280" height="716" loading="lazy"><figcaption>Chapel Row's south lane, before and after.</figcaption></figure>
+        </div>
+        <p>The user approved it, with an extra 10,500 triangles for Chapel Row. The rest of the town follows in 6.10 in a faster mode: a numeric standard, one shared props restyle, areas built in groups with one fix round and no gate per area.</p>
+        <div class="stats">
+          <div class="stat"><b>+28</b><span>new EditMode tests</span></div>
+          <div class="stat"><b>17%</b><span>of Chapel wall area in big flat triangles, down from 40%</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.8 environment audit -->
+    <article class="entry" id="m6-env-audit">
+      <div class="when"><span class="t">18:21</span><span>8 Dec 2026</span><span class="hash">20106b8</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.8 · plan change</p>
+        <h3>An environment pass joins Milestone 6</h3>
+        <p>After the Keeper, the user added an environment pass to Milestone 6 (slices 6.8 to 6.10), so the performance check (6.7) moved to the very end. It starts the same way the enemy pass did: measure first.</p>
+        <ul>
+          <li><b>A capture rig for places.</b> One call photographs all 12 areas from 4 to 6 eye-height spots plus a wide shot, at a pinned night, with a seeded group of Drowned 6 to 15 m away. Shots are repeatable, so before and after can be compared frame for frame.</li>
+          <li><b>The audit.</b> Per-area cost, how much of each area is art kit and how much is still greybox, the art director's notes and a list of 12 gaps.</li>
+          <li><b>The user's choices.</b> Chapel Row as the proof of concept. Underground areas stay dark, lit only by pools of lantern light. After Chapel Row, the lamp room comes first, then the Salt Flats, the Lighthouse and cliff, the tunnels and Undercroft, and the skyline. Crates, barrels and props get one shared restyle instead of one per area.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.6 Keeper -->
+    <article class="entry" id="m6-keeper">
+      <div class="when"><span class="t">16:06</span><span>8 Dec 2026</span><span class="hash">f7942a9</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.6 (visual only) · approved</p>
+        <h3>The Keeper, rebuilt in all three phases</h3>
+        <p>The boss is the old lighthouse keeper with the great lens grown into his chest. He was rebuilt with the same skinned body as the Drowned: a storm coat, an ochre sou'wester, a gaff hook, a one-metre storm lantern swinging from his fist, and the lens as nine glass pieces in an olive-brass frame with his heart glowing behind it. When he's cracked, only the seams light up, and the heart stays the brightest thing on him.</p>
+        <ul>
+          <li><b>Attacks with arms.</b> The hook, the starfall, the Lamp Pulse (he lifts the lantern as the beam starts), the three Undertow heaves and Last Light all have real arm poses now, on the same timings as before.</li>
+          <li><b>Phase 2</b> adds a kelp mantle, a soaked sagging hat and barnacles on the lens. <b>Phase 3</b> starts with a roar that knocks the hat off. It lands on the floor and stays there for the rest of the fight. His coat hangs open over bone ribs.</li>
+          <li><b>Last Light.</b> His eyes flare white-violet with his head level, and the charging orb now stays below 1.7 m.</li>
+          <li><b>Death.</b> The violet drains out and the lantern turns amber over 3 seconds. In phase 3 he now eases down from his raised height instead of dropping 1.4 m.</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><img src="shots/m6_keeper.jpg" alt="The Keeper in three phases on a grey studio floor: a hunched figure in a green storm coat and sou'wester with a glowing glass lens in his chest, a hook and a lantern; in phase 2 wetter, with a sagging hat; in phase 3 hatless with his coat open" width="1280" height="662" loading="lazy"><figcaption>The Keeper's three phases.</figcaption></figure>
+        </div>
+        <p>The orb height and the slower death are the only changes to what the player sees in the fight, and the user approved both. His colliders, hit zones, arena and fight numbers are pinned by tests. He uses 17 renderers instead of 21.</p>
+        <div class="stats">
+          <div class="stat"><b>+25</b><span>new EditMode tests</span></div>
+          <div class="stat"><b>3</b><span>phase looks</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.5 specials -->
+    <article class="entry" id="m6-specials">
+      <div class="when"><span class="t">10:23</span><span>8 Dec 2026</span><span class="hash">42fce23 · 78018e4 · 150b311 · 9e4de38 · 30b78c1</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.5 (visual only) · approved</p>
+        <h3>The special enemies: Tidecaller, Bellringer, Brine Hound and the elite crowns</h3>
+        <p>The four special enemies were built to the same standard and approved together at one gate.</p>
+        <ul>
+          <li><b>Tidecaller.</b> A tall figure in a pale salt-white robe with a bottle-green stole, a draped cowl with a knotted kelp crown and an upright stance. The conch on its hip, its weak point, stays the brightest part, and faint veins glow brighter during the Tide Call.</li>
+          <li><b>Bellringer.</b> The breakwater fog-bell keeper in a dark oilskin coat, with a timber yoke on his back holding the bronze bell. A strap and the bell rope turn red on the same frames as the bell when he winds up a call. The barnacle crust on his front is clumped, with no spikes, and a clapper swings inside the bell.</li>
+          <li><b>Brine Hound.</b> A starved boat dog with wet otter-brown fur, a salt-white bib and three coat patterns that never repeat in one pack. It gallops with a favoured hind leg, crouches and stretches before a lunge, flops its ears when hit and sniffs and pants when idle. Its eyes glow during the lunge tell. It draws with 3 renderers instead of 8.</li>
+          <li><b>Elite crowns.</b> Each elite wears a faceted anemone-pink crown grown on its skull, with a shape per kind: a limpet brim (Armoured), a driftwood sprig with a torn pennant (Swift), a breathing sac (Bloated) and a caged lantern on a rod (Glowing).</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><img src="shots/m6_specials.jpg" alt="Three rebuilt enemies on a grey studio floor: the Tidecaller in a long pale robe and green stole, the Bellringer with a bronze bell on a timber yoke over a barnacle-crusted coat, and a gaunt brown Brine Hound with a pale bib" width="1280" height="534" loading="lazy"><figcaption>Tidecaller, Bellringer and Brine Hound.</figcaption></figure>
+        </div>
+        <p>One gameplay change was approved: the Glowing elite's lantern weak point moved 25 cm up so it sits over the brow instead of in the face. Its size, damage multiplier and break rules are the same. Everything else is pinned by tests.</p>
+        <div class="stats">
+          <div class="stat"><b>+82</b><span>new EditMode tests</span></div>
+          <div class="stat"><b>4</b><span>enemy kinds in one slice</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.4 walkers -->
+    <article class="entry" id="m6-walkers">
+      <div class="when"><span class="t">17:27</span><span>7 Dec 2026</span><span class="hash">3f70b7a · 4c4ec54</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.4 (visual only) · versions 0.2.8 and 0.2.9-alpha</p>
+        <h3>The other walkers: Netter, Floater and Tidecrawler</h3>
+        <p>With the standard written, the Dockhand's approach was turned into a shared path with one tuning profile per enemy, so each new walker reuses the same skinning, material and motion rules. The Dockhand is pinned byte for byte so it can't drift.</p>
+        <ul>
+          <li><b>Netter.</b> A thin net-mender in a tapered hood with sunken eyes, a wet-hemp net over one shoulder with a trailing tail, and a loping walk. Its attack is a net-cast swipe.</li>
+          <li><b>Floater.</b> A round buoy-tender in a burst guernsey with its weak point, the bladder, as a domed marker disc lashed with rope. The disc is always the brightest surface on it, even when it's burning or frozen. It waddles, attacks with a belly heave and swells as it dies.</li>
+          <li><b>Tidecrawler.</b> A mussel-raker in chest waders who hauls himself along on his arms, with a green hump and two dragged legs. A separate crawl animation plants his hands on the floor. He coils before a lunge and every death ends low. His hit zones move exactly as before.</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><img src="shots/m6_walkers.jpg" alt="Three rebuilt Drowned on a grey studio floor: a thin Netter in a pointed hood with a net on its shoulder, a round Floater with a white disc on its belly, and a Tidecrawler dragging itself on its arms" width="1280" height="534" loading="lazy"><figcaption>Netter, Floater and Tidecrawler.</figcaption></figure>
+          <figure class="wide"><img src="shots/m6_crowd.jpg" alt="A mixed crowd of rebuilt Drowned walking across Harbour Square at night between lit timber houses" width="1280" height="720" loading="lazy"><figcaption>A mixed crowd in Harbour Square.</figcaption></figure>
+        </div>
+        <p>Two playtest builds went out between the walkers, 0.2.8 and 0.2.9-alpha. Their notes went to the polish backlog.</p>
+        <div class="stats">
+          <div class="stat"><b>+57</b><span>new EditMode tests</span></div>
+          <div class="stat"><b>3</b><span>walkers rebuilt</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.3 standard -->
+    <article class="entry" id="m6-standard">
+      <div class="when"><span class="t">09:08</span><span>7 Dec 2026</span><span class="hash">2f187e8</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.3 · design</p>
+        <h3>The approved Dockhand, written down as a standard</h3>
+        <p>Everything learned on the Dockhand went into a written visual standard: shape, surfaces and value, eyes and status looks, how much detail goes where, motion rules and a list of things to avoid, budgets and a 15-row checklist every enemy is reviewed against. It comes with a reference pack of approved sheets and clips, and a build recipe that walks through skinning, the material's bit layout, look rules, the animation check and which tests to copy. It's waiting for the user's final sign-off, but every enemy since was built and reviewed against it.</p>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.2 Dockhand -->
+    <article class="entry" id="m6-dockhand">
+      <div class="when"><span class="t">08:44</span><span>7 Dec 2026</span><span class="hash">98cf373 · 102fd85 · abbbe3d · f27ac51</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slice 6.2 (visual only) · approved</p>
+        <h3>The Dockhand proof of concept</h3>
+        <p>The plan said no other enemy would be redone until one was approved, so the Dockhand went through a build, three art director reviews, a refinement round from the user, an animation pass and a final round of fixes.</p>
+        <ul>
+          <li><b>A bending body.</b> The old Drowned were rigid parts on pivots, like jointed action figures. The Dockhand's body is now one skinned mesh baked in the editor with 13 bones, including knees, elbows, a coat tail and a rope end that exist only for looks. The head and accessories stay rigid, and the gameplay pivots and hit zones are exactly where they were.</li>
+          <li><b>One wet material.</b> Flat facets after skinning, a salt line, grime, a wet hem, a different sheen for skin, wool, canvas and rope, and a moonlit rim that fades at distance. Burning, frozen, drenched and shocked looks go through the same material, so a crowd with mixed statuses still draws cheaply.</li>
+          <li><b>Variety.</b> Coats spread in colour and value, with a lighter under layer and three necklines, and no two Dockhands in a row with the same coat or hat. The face is shaped geometry: a heavy brow, hollow cheeks, a kinked nose and a slack mouth.</li>
+          <li><b>Motion.</b> A swaying walk with a dropped shoulder and a knee that gives, a heavier run, an attack with a trembling wind-up and a slam on the damage frame, and seven distinct deaths inside the same 0.22 s. A version where corpses lay on the floor for a moment was tried and taken out at the user's request.</li>
+        </ul>
+        <div class="shots">
+          <figure class="wide"><img src="shots/m6_dockhand.jpg" alt="The same line-up of Dockhands in Harbour Square before and after: on the left blocky figures in flat grey, red and white coats; on the right figures in muted brown and green coats with bent knees, kelp and rope" width="1280" height="716" loading="lazy"><figcaption>The Dockhand line-up, before and after.</figcaption></figure>
+        </div>
+        <p>The user approved it on 7 Dec, and also raised every art budget by 25% for headroom and asked for art to be judged on the High preset, with Low and Medium tuned in a later performance pass.</p>
+        <div class="stats">
+          <div class="stat"><b>+116</b><span>new tests since Milestone 5</span></div>
+          <div class="stat"><b>13</b><span>bones per Dockhand</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRY: 6.0-6.1 + model room -->
+    <article class="entry" id="m6-audit">
+      <div class="when"><span class="t">22:26</span><span>6 Dec 2026</span><span class="hash">886ebde · 44f1093 · a687206</span></div>
+      <div class="e-body">
+        <p class="kicker">Milestone 6 · slices 6.0 and 6.1 · tools</p>
+        <h3>Measure first: an enemy audit, a capture rig and a model room</h3>
+        <ul>
+          <li><b>The audit (6.0).</b> How the enemies are built, animated and shaded, the render setup, a performance baseline and a measured test of rigid parts against skinned bodies. Skinning won. The user picked from its choices and the art director wrote a concept brief for the Dockhand.</li>
+          <li><b>The capture rig (6.1).</b> One editor call runs fresh Play sessions with the sky, wind, seeds, clock and settings pinned, and saves studio shots, first-person views at 5, 12 and 24.5 m, crowds, silhouettes, motion clips and performance numbers. Two runs give the same pixels, so before and after can be compared frame for frame. The old Drowned were captured as the baseline.</li>
+          <li><b>The model room.</b> A small dev scene that shows any enemy from the real prefabs on grey, black, white or night backdrops, posed by the game's own animators. A creature-only rebuild takes about 4 seconds instead of a 30-second map build, so the art could be iterated much faster.</li>
+        </ul>
+      </div>
+    </article>
 
     <!-- GROUP: Milestone 5 closed, roadmap to M10 -->
     <div class="log-divider">Milestone 5 closed · the road to a finished game</div>
